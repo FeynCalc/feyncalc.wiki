@@ -1,0 +1,60 @@
+## What is FeynArts?
+
+**FeynArts** is a Mathematica package generating Feynman diagrams and the corresponding amplitudes. The original FeynArts was created by J. Küblbeck, M. Böhm and A. Denner in 1990 ([INSPIRE](http://inspirehep.net/record/27276)). Since 1998 it is developed further by Thomas Hahn ([hep-ph/0012260](http://arxiv.org/abs/hep-ph/0012260)). For more information of FeynArts please visit the [official site](http://www.feynarts.de/). The manual is available [here](http://www.feynarts.de/FA3Guide.pdf)
+
+
+
+
+
+## Using FeynArts with FeynCalc
+
+FeynArts is not a part of FeynCalc but its output can be used by FeynCalc to evaluate the generated amplitudes. 
+Unfortunately, many FeynArts functions have the same name as the FeynCalc functions which makes Mathematica produce lots of warnings when loading both packages in the same session. 
+
+One possible workaround is to first generate the amplitudes with FeynArts, then save them in a notebook, quit Mathematica, open the notebook and only then load FeynCalc and evaluate the amplitudes. However, this method is rather inconvenient if one wants to play with different options and see how this affects the final result.
+
+The preferred way of using FeynArts with FeynCalc is to patch FeynArts, such that all corresponding FeynArts functions are renamed and no shadowing occurs. In this case one can use FeynArts and FeynCalc in the same Mathematica session without any unwanted interference effects.
+
+To apply the patch it is sufficient to put the unpatched FeynArts inside the FeynCalc directory and load FeynCalc together with the PHI module. FeynCalc will ask for confirmation and then modify the files in the  FeynArts directory. After restarting Mathematica and reloading FeynCalc it will detect the patched FeynArts and load it automatically. Since patched FeynArts resides inside the FeynCalc directory it is still possible to have the original FeynArts as a usual package and use it separately.
+
+## Patching FeynArts for FeynCalc
+
+Here is the step by step guide for patching FeynArts:
+
+* Download the [latest version](http://www.feynarts.de/) of FeynArts and put *FeynArts-X.X* into
+your *HighEnergyPhysics* directory. If you don't know where it is, load FeynCalc and evaluate
+
+    ``` $FeynCalcDirectory ```
+
+* Start Mathematica and type
+
+    ```$LoadTARCER = False;```
+
+    ```$LoadPhi = $LoadFeynArts = True; ```
+
+    ```<< HighEnergyPhysics`FeynCalc`; ```
+
+* A dialog asking if you want to patch FeynArts will appear. Type *yes* and hit OK. Wait until the patching process finishes.
+
+* Restart Mathematica and try to load just FeynCalc and FeynArts. There should be no warning messages of any kind.
+
+    ```$LoadPhi = $LoadTARCER  = False; ```
+
+    ```$LoadFeynArts = True;```
+
+    ```<< HighEnergyPhysics`FeynCalc`; ```
+
+
+## Using patched and unpatched FeynArts on the same system
+
+If you patched FeynArts for FeynCalc but also want to use the unpatched version (e.g. for FormCalc),
+you can do so without any problems. When you issue
+
+    << FeynArts`;
+
+Mathematica will load the original FeynArts version from your *$UserAddOnsDirectory* directory. The version
+patched for FeynCalc resides inside the *$FeynCalcDirectory* directory and is loaded only from FeynCalc. Furthermore, you can also use Thomas Hahn's FeynInstall script to update the original FeynArts, FormCalc and LoopTools packages without worrying that it will damage the patched FeynArts version. Just make sure that you never load patched FeynArts+FeynCalc and unpatched FeynArts+FormCalc in the same Mathematica session.
+
+## Technical details
+
+The patch is applied by the ```FAPatch``` function. Have a look at the [source code](https://github.com/FeynCalc/feyncalc/blob/master/FeynCalc/Phi/Extras/FAPatch.m) if you want to know how it works.
