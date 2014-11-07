@@ -2,10 +2,6 @@
 
 **FeynArts** is a Mathematica package generating Feynman diagrams and the corresponding amplitudes. The original FeynArts was created by J. Küblbeck, M. Böhm and A. Denner in 1990 ([INSPIRE](http://inspirehep.net/record/27276)). Since 1998 it is developed further by Thomas Hahn ([hep-ph/0012260](http://arxiv.org/abs/hep-ph/0012260)). For more information of FeynArts please visit the [official site](http://www.feynarts.de/). The manual is available [here](http://www.feynarts.de/FA3Guide.pdf)
 
-
-
-
-
 ## Using FeynArts with FeynCalc
 
 FeynArts is not a part of FeynCalc but its output can be used by FeynCalc to evaluate the generated amplitudes. 
@@ -34,7 +30,8 @@ your *HighEnergyPhysics* directory. If you don't know where it is, load FeynCalc
 
     ```<< HighEnergyPhysics`FeynCalc`; ```
 
-* A dialog asking if you want to patch FeynArts will appear. Type *yes* and hit OK. Wait until the patching process finishes.
+* A dialog asking if you want to patch FeynArts will appear. Type *yes* and hit OK. Wait until the patching process finishes [[Images/fapatch.png]]
+
 
 * Restart Mathematica and try to load just FeynCalc and FeynArts. There should be no warning messages of any kind.
 
