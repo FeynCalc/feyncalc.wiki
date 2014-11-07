@@ -26,3 +26,8 @@ the public FeynCalc repository
 Finally, Rename *FeynCalc* to *HighEnergyPhysics*.
 
 * Please note that the development version may contain bugs and incomplete or untested features.
+
+## Legacy
+
+* Old FeynCalc versions are avaialbe [here](http://www.feyncalc.org/download/). Please note that the old versions will most
+likely not work with the recent Mathematica version. **We do not offer any support for the old versions.**
