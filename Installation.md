@@ -1,3 +1,8 @@
+## Current state
+
+* As of now, the most recent stable version of FeynCalc is [FeynCalc 8.2](https://github.com/FeynCalc/feyncalc/archive/Release-8_2_0_0.zip). We are actively
+    working on the next version of FeynCalc. You can follow the devloplment progress via the [repository history](https://github.com/FeynCalc/feyncalc/commits/master).
+
 ## Stable version
 
 * To obtain the latest **stable** version of FeynCalc go to the [release](https://github.com/FeynCalc/feyncalc/releases) section
