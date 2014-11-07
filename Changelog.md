@@ -1,5 +1,3 @@
-# Changelog
-
 ### Version 8.2.0 (2012)
 
 * Added **FeynArts 3.7** - unpatched. On first load it will be patched automatically.
