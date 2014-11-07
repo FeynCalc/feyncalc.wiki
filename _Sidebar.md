@@ -2,4 +2,8 @@
 
 [[Changelog]]
 
+[[Installation]]
+
 [[FeynArts]]
+
+[[Support]]
