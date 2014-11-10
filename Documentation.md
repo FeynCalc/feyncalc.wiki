@@ -1,0 +1,18 @@
+## Manual
+FeynCalc manual is still a work in progress. A slightly outdated online documentation of functions is available [here](http://www.feyncalc.org/FeynCalcBook/). The incomplete draft of the full manual as PDF can be found [here](http://users.ph.tum.de/ga57tah/feyncalc/FCGuide.pdf).
+
+## Examples
+
+We are continuously adding examples of computations from textbooks and papers that can be done with FeynCalc.
+The newest example files can be found in the [fcexamples](https://github.com/FeynCalc/feyncalc/tree/master/FeynCalc/fcexamples) directory of the FeynCalc repository. The availalbe examples include
+* Computation of the matrix element squared for Bhabha scattering (e+ e- -> e+ e-) in QED at tree level.
+* Computation of the matrix element squared for Compton scattering (e- gamma -> e- gamma) in QED at tree level.
+* Computation of the matrix element squared for electron muon scattering (e^- mu^- -> e^- mu^-) in QED at tree level.
+* Computation of the matrix element squared for Moeller scattering (e^- e^- -> e^- e^-) in QED at tree level.
+* Computation of the matrix element squared for muon production (e^- e^+ -> mu^- mu^+) in QED at tree level.
+* Computation of the matrix element squared for electron postiron annihilation into two photons in QED at tree level.
+* Computation of the 1-photon tadpole diagram in QED at 1-loop (vanishes by Furry's theorem).
+* Computation of the 3-photon diagrams in QED (gamma -> 2 gamma) at 1-loop (vanish by Furry's theorem).
+* Computation of the quark self-energy in QCD at 1-loop.
+* Computation of the gluon self-energy in QCD at one loop.
+* Computation of the ghost self-energy in QCD at 2-loops (for massless quarks).
