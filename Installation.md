@@ -1,7 +1,7 @@
 ## Table of Contents
 * [Stable Version](#stable_version)
-  * [Automatic installation](#automatic_installation)
-  * [Manual installation](#manual_installation)
+  * [Automatic installation](#st_automatic_installation)
+  * [Manual installation](#st_manual_installation)
 * [Development Version](#development_version)
   * [Automatic installation](#dev_automatic_installation)
   * [Manual installation](#dev_manual_installation)
