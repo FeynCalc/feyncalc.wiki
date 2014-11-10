@@ -4,7 +4,7 @@ There is an official [mailing list](http://www.feyncalc.org/forum) for issues, c
 
 ## Bugs
 
-If you discover bugs in FeynCalc, you can report them on the mailing list or use our [issue tracker](https://github.com/FeynCalc/feyncalc/issues). Please specify
+If you discover bugs in FeynCalc, you can report them on the [mailing list](http://www.feyncalc.org/forum) or use our [issue tracker](https://github.com/FeynCalc/feyncalc/issues). Please specify
 * your operating system (e.g. Windows 7, OS X, Ubuntu Linux)
 * your Mathematica version (e.g. Mathematica 10.0.1)
 * your FeynCalc version (e.g. FeynCalc 8.2)
@@ -20,4 +20,7 @@ If you want to contact the developers privately, send us an email at
 * vDOTshtabovenkoATtumDOTde
 
 ## Lectures
-If you want to invite one of the developers to give a lecture course on FeynCalc, please send an email to Rolf Mertig.
+If you want to invite one of the developers to give a lecture course on FeynCalc, please contact Rolf Mertig.
+
+## Donations
+If you appreciate our work and want to support the development of FeynCalc, please consider making a [donation](http://feyncalc.org/donate.html).
