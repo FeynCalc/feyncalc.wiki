@@ -27,8 +27,8 @@ the public FeynCalc repository
 
 * If you don't know how to use git, just klick on the **Download ZIP** button in the right sidebar of the [main page](https://github.com/FeynCalc/feyncalc).
 
-* Copy the *FeynCalc* directory from the zip file in the directory to which *$UserAddOnsDirectory* is set (evaluate *$UserAddOnsDirectory* in Mathematica).
-Finally, Rename *FeynCalc* to *HighEnergyPhysics*.
+* Copy the *FeynCalc* directory from the zip file to the *Applications* directory inside ```$UserBaseDirectory```  (evaluate ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` in Mathematica).
+Finally, rename *FeynCalc* to *HighEnergyPhysics*.
 
 * Please note that the development version may contain bugs and incomplete or untested features.
 
