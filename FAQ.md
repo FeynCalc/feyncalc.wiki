@@ -1,11 +1,21 @@
 ## Frequently Asked Questions
+* [FeynCalc is open-source but it requires Mathematica which is proprietary. Why?](#why_mathematica)
+* [Since FeynCalc is open-source, why can't you just port it to work with Maxima, Axiom, sympy etc.?](#why_not_sth_else)
+* [Why should I use FeynCalc when there are other tools that can compute Feynman diagrams faster and easier?](#why_feyncalc)
+* [Does FeynCalc support working in other spacetime dimensions than 4?](#other_dims)
+* [What do "FeynCalcExternal", "FCI", "FeynCalcExternal" and "FCE" mean?](#fci_fce)
 
+***
+
+
+<a name="why_mathematica"/>
 ### FeynCalc is open-source but it requires Mathematica which is proprietary. Why?
 
 Even though Mathematica is proprietary, we consider it to be an exceptionally good tool for symbolic manipulations in terms of performance, functionality and documentation. Furthermore, as far as QFT computations are concerned, there are plenty of tools like FORM, GiNaC, GoSam, sympy etc. that are open-source and don't rely on properietary software. Therefore, no one is forced to use FeynCalc
 and Mathematica if he or she doesn't want to. 
 
-### Since FeynCalc is open-source, why can't you port it to work with Maxima, Axiom, sympy etc.?
+<a name="why_not_sth_else"/>
+### Since FeynCalc is open-source, why can't you just port it to work with Maxima, Axiom, sympy etc.?
 
 The source code of FeynCalc strongly relies on the rule based programming paradigm that is common
 in Mathematica. Porting this amount of internal logic to a different system would require a lot of
@@ -13,6 +23,7 @@ time and effort that can be better spent on improving FeynCalc and adding new fe
 FeynCalc is published und LGPLv3 there is nothing preventing a person with enough time, knowledge and
 motivation to port the source code to something he or she finds more appropriate than Mathematica.
 
+<a name="why_feyncalc"/>
 ### Why should I use FeynCalc when there are other tools that can compute Feynman diagrams faster and easier?
 
 It is true that some tools provide much higher automatization level than FeynCalc, such that  in some
@@ -27,11 +38,13 @@ for you. For example, you can decide if the SU(N) algebra should be done before 
 Last but not least, if you are familiar with Mathematica programming, it is quite easy to extend FeynCalc and 
 add features that are required for your computation but are not available in the official version.
 
+<a name="other_dims"/>
 ### Does FeynCalc support working in other spacetime dimensions than 4?
 
 FeynCalc can handle objects in 4 and D dimensions, where D is understood in the sense of dimensional regularization. Explicitly, the user can enter objects (e.g. momenta, metric tensors, Dirac matrices) that live
 in 4, D and D-4 dimensions, where D can be any symbol like D, d, dim etc. Specifying dimension in a different way (e.g. by writing 2, 3, 10, D-5, D+1, 2 Epsilon etc.) is not supported. If quantities in different dimensions are contracted with each other, the contraction is always resolved according to the rules of the Breitenlohner-Maison-'t Hooft-Veltman (BMHV) scheme. For example, contracting a D-dimensional vector with the D-4 dimensional metric tensor will return a D-4 dimensional vector, while contracting a 4 dimensional Dirac matrix with a D-4 dimensional Dirac matrix will give zero.
 
+<a name="fci_fce"/>
 ### What do "FeynCalcExternal", "FCI", "FeynCalcExternal" and "FCE" mean?
 
 "FeynCalcInternal" or "FCI" is the name of the notation that FeynCalc uses to encode different physical entities as Mathematica  functions. This notation is very useful for _programming_ FeynCalc, but can be
