@@ -35,4 +35,4 @@ Finally, rename *FeynCalc* to *HighEnergyPhysics*.
 ## Legacy
 
 * Old FeynCalc versions are avaialbe [here](http://www.feyncalc.org/download/). Please note that the old versions will most
-likely not work with the recent Mathematica version. **We do not offer any support for the old versions.**
+likely not work with the recent releases of Mathematica. **We do not offer any support for the old versions.**
