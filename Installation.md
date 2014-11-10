@@ -25,7 +25,7 @@ the public FeynCalc repository
 
     `git clone https://github.com/FeynCalc/feyncalc.git`
 
-* If you don't know how to use git, just klick on the **Download ZIP** button in the right sidebar.
+* If you don't know how to use git, just klick on the **Download ZIP** button in the right sidebar of the [main page](https://github.com/FeynCalc/feyncalc).
 
 * Copy the *FeynCalc* directory from the zip file in the directory to which *$UserAddOnsDirectory* is set (evaluate *$UserAddOnsDirectory* in Mathematica).
 Finally, Rename *FeynCalc* to *HighEnergyPhysics*.
