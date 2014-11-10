@@ -4,7 +4,7 @@
 * [Patching FeynArts for FeynCalc](#patching_fa)
 * [Using patched and unpatched FeynArts on the same system](#using_fa)
 * [Technical details](#technical_fa)
-
+* [The feynarts-mirror repository](#fa_mirror)
 
 ***
 
@@ -69,3 +69,13 @@ patched for FeynCalc resides inside the *$FeynCalcDirectory* directory and is lo
 ## Technical details
 
 The patch is applied by the ```FAPatch``` function. Have a look at the [source code](https://github.com/FeynCalc/feyncalc/blob/master/FeynCalc/Phi/Extras/FAPatch.m) if you want to know how it works.
+
+<a name="fa_mirror"/>
+## The feynarts-mirror repository
+
+The website of FeynArts doesn't provide a public repository and uses a special versioning system, where the version number is upped only for new features but not for bugfixes. Since the FeynCalc developers are highly interested in maintaining some level of compatibility between FeynCalc and FeynArts, we created a Git repository [here](https://github.com/FeynCalc/feynarts-mirror) on GitHub to monitor the changes between different FeynArts releases. Except for the _Readme.md_ file, the content of that repository should be identical to the content of the most recent FeynArts tarball.
+
+
+
+
+
