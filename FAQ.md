@@ -1,0 +1,48 @@
+## Frequently Asked Questions
+
+### FeynCalc is open-source but it requires Mathematica which is proprietary. Why?
+
+Even though Mathematica is proprietary, we consider it to be an exceptionally good tool for symbolic manipulations in terms of performance, functionality and documentation. Furthermore, as far as QFT computations are concerned, there are plenty of tools like FORM, GiNaC, GoSam, sympy etc. that are open-source and don't rely on properietary software. Therefore, no one is forced to use FeynCalc
+and Mathematica if he or she doesn't want to. 
+
+### Since FeynCalc is open-source, why can't you port it to work with Maxima, Axiom, sympy etc.?
+
+The source code of FeynCalc strongly relies on the rule based programming paradigm that is common
+in Mathematica. Porting this amount of internal logic to a different system would require a lot of
+time and effort that can be better spent on improving FeynCalc and adding new features. However, since 
+FeynCalc is published und LGPLv3 there is nothing preventing a person with enough time, knowledge and
+motivation to port the source code to something he or she finds more appropriate than Mathematica.
+
+### Why should I use FeynCalc when there are other tools that can compute Feynman diagrams faster and easier?
+
+It is true that some tools provide much higher automatization level than FeynCalc, such that  in some
+cases the user just has to specify which fields go in and out and then enter a couple of standard commands. 
+This is especially true for standard model processes where the corresponding models are usually already supplied by the developers.
+
+However, you must also be aware that such tools often act like a black box, where you can hardly understand how the computation is actually done without looking into the source code. This behavior can be rather inconvenient if the result you obtain is not what you expect and you would like to "debug" the computation.
+
+FeynCalc, on the other hand, allows you to organize your computations in the manner which is most convenient
+for you. For example, you can decide if the SU(N) algebra should be done before or after tensor decomposition of the loop integrals or whether it makes sense to simplify the Dirac algebra before squaring the matrix element or not. With this amount of flexibility you can work with FeynCalc in a similar way as you would do when doing a calculation with pen and paper. It also makes it easier for you to compare to the results of other people or perform cross checks of the intermediate results. Of course, to benefit from all this freedom you must very well understand what you are computing and what kind of result you expect to obtain.
+
+Last but not least, if you are familiar with Mathematica programming, it is quite easy to extend FeynCalc and 
+add features that are required for your computation but are not available in the official version.
+
+### Does FeynCalc support working in other spacetime dimensions than 4?
+
+FeynCalc can handle objects in 4 and D dimensions, where D is understood in the sense of dimensional regularization. Explicitly, the user can enter objects (e.g. momenta, metric tensors, Dirac matrices) that live
+in 4, D and D-4 dimensions, where D can be any symbol like D, d, dim etc. Specifying dimension in a different way (e.g. by writing 2, 3, 10, D-5, D+1, 2 Epsilon etc.) is not supported. If quantities in different dimensions are contracted with each other, the contraction is always resolved according to the rules of the Breitenlohner-Maison-'t Hooft-Veltman (BMHV) scheme. For example, contracting a D-dimensional vector with the D-4 dimensional metric tensor will return a D-4 dimensional vector, while contracting a 4 dimensional Dirac matrix with a D-4 dimensional Dirac matrix will give zero.
+
+### What do "FeynCalcExternal", "FCI", "FeynCalcExternal" and "FCE" mean?
+
+"FeynCalcInternal" or "FCI" is the name of the notation that FeynCalc uses to encode different physical entities as Mathematica  functions. This notation is very useful for _programming_ FeynCalc, but can be
+rather inconvenient and verbose when used by the user for _working_ with FeynCalc. To address this issue FeynCalc also supports a different notation, called "FeynCalcExternal" or "FCE" which is much shorter and easier to use than "FCI". For example, a D-dimensional mometum vector in the FCI notation reads  ```Pair[LorentzIndex[mu, D], Momentum[p, D]]``` while in the FCE notation it is just ```FVD[p,mu]```. FeynCalc provides the functions ```FeynCalcInternal``` or ```FCI```  and ```FeynCalcExternal``` or ```FCE``` to convert between the two notations. The user input can use any of the two notations or even mix them.
+For exmaple,
+
+```Contract[FV[p,mu] MT[mu,nu]]```,
+
+```Contract[Pair[LorentzIndex[mu], LorentzIndex[nu]]*Pair[LorentzIndex[mu], Momentum[p]]]``` and
+
+```Contract[Pair[LorentzIndex[mu], Momentum[p] MT[mu,nu]]]```
+
+are all valid FeynCalc expressions. This is because all FeynCalc functions first convert the
+user input to the FCI notation.
