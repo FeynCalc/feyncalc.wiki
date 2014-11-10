@@ -1,6 +1,6 @@
 ## Mailing list
 
-There is an official [mailing list](http://www.feyncalc.org/forum) for issues, comments and suggestions about FeynCalc. This is also our preferred way to communicate with the users. 
+There is an official [mailing list](http://www.feyncalc.org/forum) for issues, comments and suggestions about FeynCalc. This is also our preferred way to communicate with the users. If you use FeynCalc we suggest that you put yourself on that mailing list.
 
 ## Bugs
 
