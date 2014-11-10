@@ -5,6 +5,7 @@
 * [Is FeynCalc used in professional research?](#cit)
 * [Does FeynCalc support working in other spacetime dimensions than 4?](#other_dims)
 * [What do "FeynCalcExternal", "FCI", "FeynCalcExternal" and "FCE" mean?](#fci_fce)
+* [How can I get a complete list of FeynCalc objects?](#list_of_objects)
 
 ***
 
@@ -63,4 +64,19 @@ For exmaple,
 ```Contract[Pair[LorentzIndex[mu], Momentum[p] MT[mu,nu]]]```
 
 are all valid FeynCalc expressions. This is because all FeynCalc functions first convert the
-user input to the FCI notation.
+user input to the FCI notation. Some commonly used FCI functions are
+* ```GA[mu]``` (Dirac matrix in 4 dimensions) for ```DiracGamma[LorentzIndex[mu]]```
+* ```GS[p]``` (Dirac slash in 4 dimensions) for ```DiracGamma[Momentum[p]]```
+* ```FV[p,mu]``` (Vector in 4 dimensions) for ```Pair[LorentzIndex[mu], Momentum[p]]```
+* ```LC[mu, nu, rho, sigma]``` (epsilon tensor in 4 dimensions) for ```Eps[LorentzIndex[mu], LorentzIndex[nu], LorentzIndex[rho], LorentzIndex[sigma]]```
+* ```MT[mu, nu]``` (metric tensor in 4 dimensions) for ```Pair[LorentzIndex[mu], LorentzIndex[nu]]```
+* ```SP[p1,p2]``` (scalar product in 4 dimensions) for ```Pair[Momentum[p1], Momentum[p2]]```
+
+
+
+<a name="list_of_objects"/>
+### How can I get a complete list of FeynCalc objects?
+
+A complete list of FeynCalc objects is stored in the variable ```$FeynCalcStuff```. Not all functions are documented yet. Some are either very special ones (e.g. for tools for 2-loop QCD diagrams originating in twist-2 OPE) or still experimental. 
+
+
