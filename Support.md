@@ -1,7 +1,3 @@
-## Documentation
-FeynCalc manual is still a work in progress. A slightly outdated online documentation of functions is available [here](http://www.feyncalc.org/FeynCalcBook/). The incomplete draft of the full manual as PDF can be found [here](http://users.ph.tum.de/ga57tah/feyncalc/FCGuide.pdf).
-
-
 ## Mailing list
 
 There is an official [mailing list](http://www.feyncalc.org/forum) for issues, comments and suggestions about FeynCalc. This is also our preferred way to communicate with the users. 
