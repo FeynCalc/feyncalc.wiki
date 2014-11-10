@@ -4,6 +4,8 @@
 
 [[Installation]]
 
+[[Documentation]]
+
 [[FAQ]]
 
 [[FeynArts]]
