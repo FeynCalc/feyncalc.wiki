@@ -41,7 +41,7 @@ add features that are required for your computation but are not available in the
 
 <a name="cit"/>
 ### Is FeynCalc used in professional research?
-Yes! See the citations list of the original FeynCalc paper on [INSPIRE](http://inspirehep.net/record/28757/citations?ln=en)
+Yes! See the citations list of the original FeynCalc paper on [INSPIRE](http://inspirehep.net/record/28757/citations?ln=en).
 
 <a name="other_dims"/>
 ### Does FeynCalc support working in other spacetime dimensions than 4?
