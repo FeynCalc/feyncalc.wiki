@@ -2,6 +2,7 @@
 * [FeynCalc is open-source but it requires Mathematica which is proprietary. Why?](#why_mathematica)
 * [Since FeynCalc is open-source, why can't you just port it to work with Maxima, Axiom, sympy etc.?](#why_not_sth_else)
 * [Why should I use FeynCalc when there are other tools that can compute Feynman diagrams faster and easier?](#why_feyncalc)
+* [Is FeynCalc used in professional research?](#cit)
 * [Does FeynCalc support working in other spacetime dimensions than 4?](#other_dims)
 * [What do "FeynCalcExternal", "FCI", "FeynCalcExternal" and "FCE" mean?](#fci_fce)
 
@@ -37,6 +38,10 @@ for you. For example, you can decide if the SU(N) algebra should be done before 
 
 Last but not least, if you are familiar with Mathematica programming, it is quite easy to extend FeynCalc and 
 add features that are required for your computation but are not available in the official version.
+
+<a name="cit"/>
+### Is FeynCalc used in professional research?
+Yes! See the citations list of the original FeynCalc paper on [INSPIRE](http://inspirehep.net/record/28757/citations?ln=en)
 
 <a name="other_dims"/>
 ### Does FeynCalc support working in other spacetime dimensions than 4?
