@@ -4,7 +4,7 @@ FeynCalc manual is still a work in progress. A slightly outdated online document
 ## Examples
 
 We are continuously adding examples of computations from textbooks and papers that can be done with FeynCalc.
-The newest example files can be found in the [fcexamples](https://github.com/FeynCalc/feyncalc/tree/master/FeynCalc/fcexamples) directory of the FeynCalc repository. The availalbe examples include
+The newest example files can be found in the [fcexamples](https://github.com/FeynCalc/feyncalc/tree/master/FeynCalc/fcexamples) directory of the FeynCalc repository. The available examples include
 * Computation of the matrix element squared for Bhabha scattering (e+ e- -> e+ e-) in QED at tree level.
 * Computation of the matrix element squared for Compton scattering (e- gamma -> e- gamma) in QED at tree level.
 * Computation of the matrix element squared for electron muon scattering (e^- mu^- -> e^- mu^-) in QED at tree level.
