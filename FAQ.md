@@ -55,7 +55,7 @@ in 4, D and D-4 dimensions, where D can be any symbol like D, d, dim etc. Specif
 
 "FeynCalcInternal" or "FCI" is the name of the notation that FeynCalc uses to encode different physical entities as Mathematica  functions. This notation is very useful for _programming_ FeynCalc, but can be
 rather inconvenient and verbose when used by the user for _working_ with FeynCalc. To address this issue FeynCalc also supports a different notation, called "FeynCalcExternal" or "FCE" which is much shorter and easier to use than "FCI". For example, a D-dimensional mometum vector in the FCI notation reads  ```Pair[LorentzIndex[mu, D], Momentum[p, D]]``` while in the FCE notation it is just ```FVD[p,mu]```. FeynCalc provides the functions ```FeynCalcInternal``` or ```FCI```  and ```FeynCalcExternal``` or ```FCE``` to convert between the two notations. The user input can use any of the two notations or even mix them.
-For exmaple,
+For example,
 
 ```Contract[FV[p,mu] MT[mu,nu]]```,
 
