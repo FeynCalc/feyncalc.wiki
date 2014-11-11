@@ -15,9 +15,9 @@ If you discover bugs in FeynCalc, you can report them on the [mailing list](http
 
 If you want to contact the developers privately, send us an email at  
 
-* TODO: Add Rolf's e-mail address
-* TODO: Add Frederik's e-mail address
-* vDOTshtabovenkoATtumDOTde
+* [[Images/mailrm.png]]
+* [[Images/mailfo.png]]
+* [[Images/mailvs.png]]
 
 ## Lectures
 If you want to invite one of the developers to give a lecture course on FeynCalc for yor students or colleagues, please contact [Rolf Mertig](http://www.gluonvision.com/home.jsf). He is the orignal author of FeynCalc and a [certified](http://www.wolfram.com/training/instructors/mertig.html) Mathematica instructor.
