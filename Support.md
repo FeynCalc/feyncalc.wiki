@@ -20,7 +20,7 @@ If you want to contact the developers privately, you can always send us an e-mai
 * Vladyslav Shtabovenko: [[Images/mailvs.png]]
 
 ## Lectures
-If you want to invite one of the developers to give a lecture course on FeynCalc for yor students or colleagues, please contact [Rolf Mertig](http://www.gluonvision.com/home.jsf). He is the orignal author of FeynCalc and a [certified](http://www.wolfram.com/training/instructors/mertig.html) Mathematica instructor.
+If you want to invite one of the developers to give a lecture course on FeynCalc (possibly with a brief intro to Mathematica) for yor students or colleagues, please contact [Rolf Mertig](http://www.gluonvision.com/home.jsf). He is the orignal author of FeynCalc and a [certified](http://www.wolfram.com/training/instructors/mertig.html) Mathematica instructor.
 
 ## Donations
 If you appreciate our work and want to support the development of FeynCalc, please consider making a [donation](http://feyncalc.org/donate.html).
