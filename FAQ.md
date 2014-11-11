@@ -64,7 +64,7 @@ For example,
 ```Contract[Pair[LorentzIndex[mu], Momentum[p] MT[mu,nu]]]```
 
 are all valid FeynCalc expressions. This is because all FeynCalc functions first convert the
-user input to the FCI notation. Some commonly used FCI functions are
+user input to the FCI notation. Some commonly used FCE functions are
 * ```GA[mu]``` (Dirac matrix in 4 dimensions) for ```DiracGamma[LorentzIndex[mu]]```
 * ```GS[p]``` (Dirac slash in 4 dimensions) for ```DiracGamma[Momentum[p]]```
 * ```FV[p,mu]``` (Vector in 4 dimensions) for ```Pair[LorentzIndex[mu], Momentum[p]]```
