@@ -42,7 +42,7 @@ Finally, rename *feyncalc-Release-X_X_X_X* to *HighEnergyPhysics*.
 
     ``` Import["http://users.ph.tum.de/ga57tah/feyncalc/FeynCalcInstallNightly.m"] ```
 
-  The FeynCalc version behind this link gets updated automatically every day at 23 'o clock Central European
+  The FeynCalc version behind this link gets updated automatically every day at 23 o'clock Central European
   Time (UTC+1).
 
 <a name="dev_manual_installation"/>
@@ -75,6 +75,12 @@ The following way of installing FeynCalc on Linux is the most useful one if you 
     `cd feyncalc`
 
     `ln -s FeynCalc HighEnergyPhysics`
+
+* As long as you don't edit the source code yourself, you should always be able to update to the latest revision via
+
+    `cd ~/.Mathematica/Applications/HighEnergyPhysics`
+
+    `git pull origin master`
 
 <a name="loading_feyncalc"/>
 ## Loading FeynCalc
