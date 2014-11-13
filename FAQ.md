@@ -72,6 +72,7 @@ user input to the FCI notation. Some commonly used FCE functions are
 * ```MT[mu, nu]``` (metric tensor in 4 dimensions) for ```Pair[LorentzIndex[mu], LorentzIndex[nu]]```
 * ```SP[p1,p2]``` (scalar product in 4 dimensions) for ```Pair[Momentum[p1], Momentum[p2]]```
 
+To get the complete list of the FCE functions evaluate ```$FCS```.
 
 
 <a name="list_of_objects"/>
