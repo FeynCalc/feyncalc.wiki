@@ -2,10 +2,15 @@
 * [FeynCalc is open-source but it requires Mathematica which is proprietary. Why?](#why_mathematica)
 * [Since FeynCalc is open-source, why can't you just port it to work with Maxima, Axiom, sympy etc.?](#why_not_sth_else)
 * [Why should I use FeynCalc when there are other tools that can compute Feynman diagrams faster and easier?](#why_feyncalc)
+* [Why would one use "slow" Mathematica for algebraic manipulations when you can take FORM?]
+(#why_not_form)
 * [Is FeynCalc used in professional research?](#cit)
 * [Does FeynCalc support working in other spacetime dimensions than 4?](#other_dims)
 * [What do "FeynCalcExternal", "FCI", "FeynCalcExternal" and "FCE" mean?](#fci_fce)
 * [How can I get a complete list of FeynCalc objects?](#list_of_objects)
+* [How can I automatically generate amplitudes for my Feynman diagrams to evaluate them with FeynCalc?](#auto_amps)
+
+### 
 
 ***
 
@@ -39,6 +44,15 @@ for you. For example, you can decide if the SU(N) algebra should be done before 
 
 Last but not least, if you are familiar with Mathematica programming, it is quite easy to extend FeynCalc and 
 add features that are required for your computation but are not available in the official version.
+
+<a name="why_not_form"/>
+### Why would one use "slow" Mathematica for algebraic manipulations when you can take FORM?
+
+When it comes to algebraic manipulations that are common in QFT computations, FORM is indeed a valid  alternative to Mathematica, in particular in terms of performance. Unfortunately, FORM doesn't provide any convenient interface to interact with the user. While this is fine if you write code for a particular computation, a general framework would inevitably require some kind of wrapper that generates FORM code out of user's input and converts FORM output to the something more readable. While similar approaches have been succesfully emloyed by different developers, we believe that choosing Mathematica over FORM doesn't  automatically make FeynCalc slower than similar software tools. If the performance of FeynCalc is really an issue for you, you still can use FeynCalcFormLink to let FORM evaluate parts of your code and return the result back to FeynCalc.
+
+
+
+
 
 <a name="cit"/>
 ### Is FeynCalc used in professional research?
@@ -80,4 +94,7 @@ To get the complete list of the FCE functions evaluate ```$FCS```.
 
 A complete list of FeynCalc objects is stored in the variable ```$FeynCalcStuff```. Not all functions are documented yet. Some are either very special ones (e.g. for tools for 2-loop QCD diagrams originating in twist-2 OPE) or still experimental. 
 
+<a name="auto_amps"/>
+### How can I automatically generate amplitudes for my Feynman diagrams to evaluate them with FeynCalc?
 
+The simplest way is to use FeynArts and convert its output to Feyncalc. See [here](https://github.com/FeynCalc/feyncalc/wiki/FeynArts) for more information on using FeynArts with FeynCalc.
