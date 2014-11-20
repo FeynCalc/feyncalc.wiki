@@ -9,6 +9,7 @@
 * [What do "FeynCalcExternal", "FCI", "FeynCalcExternal" and "FCE" mean?](#fci_fce)
 * [How can I get a complete list of FeynCalc objects?](#list_of_objects)
 * [How can I automatically generate amplitudes for my Feynman diagrams to evaluate them with FeynCalc?](#auto_amps)
+* [FeynArts' functions CreateTopologies, InsertFields and Paint generate a lot of text output that makes my notebook difficult to read. How can I avoid this?](#faverbose)
 
 ### 
 
@@ -97,4 +98,34 @@ A complete list of FeynCalc objects is stored in the variable ```$FeynCalcStuff`
 <a name="auto_amps"/>
 ### How can I automatically generate amplitudes for my Feynman diagrams to evaluate them with FeynCalc?
 
-The simplest way is to use FeynArts and convert its output to Feyncalc. See [here](https://github.com/FeynCalc/feyncalc/wiki/FeynArts) for more information on using FeynArts with FeynCalc.
+The simplest way is to use FeynArts and convert its output to Feyncalc. See [here](https://github.com/FeynCalc/feyncalc/wiki/FeynArts) for more information on making FeynArts work with FeynCalc.
+
+<a name="faverbose"/>
+### FeynArts' functions CreateTopologies, InsertFields or Paint generate a lot of text output that makes my notebook difficult to read. How can I avoid this?
+
+First of all, make sure that you put a semicolon after each FeynArts function, e.g.
+
+    tops = CreateTopologies[0, 2 -> 2];
+    diags = InsertFields[tops, ...];
+    Paint[diags];
+
+Second, you can prevent FeynArts from printing info messages by setting 
+
+    $FAVerbose=0;
+
+Finally, as far as the graphical output via Paint is concerned, you can use the options ```Numbering``` and ```SheetHeader``` to control the amount of additional information when visualizing your diagrams. Last but not least, using the ```ColumnsXRows``` option can make the diagrams look bigger and thus more readable. Compare  the output of 
+
+    tops = CreateTopologies[0, 2 -> 2]
+    diags = InsertFields[tops, {F[2, {1}], -F[2, {1}]} -> {F[2, {1}], -F[2, {1}]}, 
+    InsertionLevel -> {Classes}, Model -> "SM", ExcludeParticles -> {S[1], S[2], V[2]}]
+    Paint[diags]
+
+with
+
+    $FAVerbose=0;
+    tops = CreateTopologies[0, 2 -> 2];
+    diags = InsertFields[ tops, {F[2, {1}], -F[2, {1}]} -> {F[2, {1}], -F[2, {1}]}, 
+    InsertionLevel -> {Classes}, Model -> "SM", ExcludeParticles -> {S[1], S[2], V[2]}];
+    Paint[diags, ColumnsXRows -> {2, 1}, Numbering -> None, SheetHeader -> False];
+
+and you will immediately see the difference.
