@@ -137,7 +137,7 @@
     * Had *FAPatch.m* add *$FermionHeads* to *$NonCommuting* in *Setup.m*,
    as well as set *FeynCalcInternal -> False* for *FourVector*, *MetricTensor*,
    *DiracSlash*.
-    * End all usage difinitions with a full stop.
+    * End all usage definitions with a full stop.
     * Changed *Dot* to *DOT*.
 * *Objects.m*:
     * Dropped *RemoveIntegerIndices*.
