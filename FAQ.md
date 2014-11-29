@@ -19,7 +19,7 @@
 <a name="why_mathematica"/>
 ### FeynCalc is open-source but it requires Mathematica which is proprietary. Why?
 
-Even though Mathematica is proprietary, we consider it to be an exceptionally good tool for symbolic manipulations in terms of performance, functionality and documentation. Furthermore, as far as QFT computations are concerned, there are plenty of tools like FORM, GiNaC, GoSam, sympy etc. that are open-source and don't rely on properietary software. Therefore, no one is forced to use FeynCalc
+Even though Mathematica is proprietary, we consider it to be an exceptionally good tool for symbolic manipulations in terms of performance, functionality and documentation. Furthermore, as far as QFT computations are concerned, there are plenty of tools like FORM, GiNaC, GoSam, sympy etc. that are open-source and don't rely on proprietary software. Therefore, no one is forced to use FeynCalc
 and Mathematica if he or she doesn't want to. 
 
 <a name="why_not_sth_else"/>
@@ -34,7 +34,7 @@ motivation to port the source code to something he or she finds more appropriate
 <a name="why_feyncalc"/>
 ### Why should I use FeynCalc when there are other tools that can compute Feynman diagrams faster and easier?
 
-It is true that some tools provide much higher automatization level than FeynCalc, such that  in some
+It is true that some tools provide much higher automation level than FeynCalc, such that  in some
 cases the user just has to specify which fields go in and out and then enter a couple of standard commands. 
 This is especially true for standard model processes where the corresponding models are usually already supplied by the developers.
 
@@ -49,7 +49,7 @@ add features that are required for your computation but are not available in the
 <a name="why_not_form"/>
 ### Why would one use "slow" Mathematica for algebraic manipulations when you can take FORM?
 
-When it comes to algebraic manipulations that are common in QFT computations, FORM is indeed a valid  alternative to Mathematica, in particular in terms of performance. Unfortunately, FORM doesn't provide any convenient interface to interact with the user. While this is fine if you write code for a particular computation, a general framework would inevitably require some kind of wrapper that generates FORM code out of user's input and converts FORM output to the something more readable. While similar approaches have been succesfully emloyed by different developers, we believe that choosing Mathematica over FORM doesn't  automatically make FeynCalc slower than similar software tools. If the performance of FeynCalc is really an issue for you, you still can use FeynCalcFormLink to let FORM evaluate parts of your code and return the result back to FeynCalc.
+When it comes to algebraic manipulations that are common in QFT computations, FORM is indeed a valid  alternative to Mathematica, in particular in terms of performance. Unfortunately, FORM doesn't provide any convenient interface to interact with the user. While this is fine if you write code for a particular computation, a general framework would inevitably require some kind of wrapper that generates FORM code out of user's input and converts FORM output to the something more readable. While similar approaches have been successfully employed by different developers, we believe that choosing Mathematica over FORM doesn't  automatically make FeynCalc slower than similar software tools. If the performance of FeynCalc is really an issue for you, you still can use FeynCalcFormLink to let FORM evaluate parts of your code and return the result back to FeynCalc.
 
 
 
@@ -69,7 +69,7 @@ in 4, D and D-4 dimensions, where D can be any symbol like D, d, dim etc. Specif
 ### What do "FeynCalcExternal", "FCI", "FeynCalcExternal" and "FCE" mean?
 
 "FeynCalcInternal" or "FCI" is the name of the notation that FeynCalc uses to encode different physical entities as Mathematica  functions. This notation is very useful for _programming_ FeynCalc, but can be
-rather inconvenient and verbose when used by the user for _working_ with FeynCalc. To address this issue FeynCalc also supports a different notation, called "FeynCalcExternal" or "FCE" which is much shorter and easier to use than "FCI". For example, a D-dimensional mometum vector in the FCI notation reads  ```Pair[LorentzIndex[mu, D], Momentum[p, D]]``` while in the FCE notation it is just ```FVD[p,mu]```. FeynCalc provides the functions ```FeynCalcInternal``` or ```FCI```  and ```FeynCalcExternal``` or ```FCE``` to convert between the two notations. The user input can use any of the two notations or even mix them.
+rather inconvenient and verbose when used by the user for _working_ with FeynCalc. To address this issue FeynCalc also supports a different notation, called "FeynCalcExternal" or "FCE" which is much shorter and easier to use than "FCI". For example, a D-dimensional momentum vector in the FCI notation reads  ```Pair[LorentzIndex[mu, D], Momentum[p, D]]``` while in the FCE notation it is just ```FVD[p,mu]```. FeynCalc provides the functions ```FeynCalcInternal``` or ```FCI```  and ```FeynCalcExternal``` or ```FCE``` to convert between the two notations. The user input can use any of the two notations or even mix them.
 For example,
 
 ```Contract[FV[p,mu] MT[mu,nu]]```,
