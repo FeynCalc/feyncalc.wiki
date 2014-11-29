@@ -62,7 +62,7 @@ you can do so without any problems. When you issue
 
     << FeynArts`
 
-Mathematica will load the original FeynArts version from your *$UserAddOnsDirectory* directory. The version
+Mathematica will load the original FeynArts version from your ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` directory. The version
 patched for FeynCalc resides inside the *$FeynCalcDirectory* directory and is loaded only from FeynCalc. Furthermore, you can also use Thomas Hahn's FeynInstall script to update the original FeynArts, FormCalc and LoopTools packages without worrying that it will damage the patched FeynArts version. Just make sure that you never load patched FeynArts+FeynCalc and unpatched FeynArts+FormCalc in the same Mathematica session.
 
 <a name="technical_fa"/>
