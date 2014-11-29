@@ -1,7 +1,7 @@
  **FeynCalc** is a free and open-source Mathematica package for algebraic calculations in elementary particle physics. Some of the feature of FeynCalc are 
 
 * Passarino-Veltman reduction of one-loop amplitudes to standard scalar integrals
-* Tools for frequently occuring tasks like Lorentz index contraction, color factor calculation, Dirac matrix manipulation and traces, etc.
+* Tools for frequently occurring tasks like Lorentz index contraction, color factor calculation, Dirac matrix manipulation and traces, etc.
 * Tensor and Dirac algebra manipulations (including traces) in 4 or D dimensions
 * Generation of Feynman rules from a Lagrangian
 * Tools for non-commutative algebra
