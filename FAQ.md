@@ -10,8 +10,8 @@
 * [How can I get a complete list of FeynCalc objects?](#list_of_objects)
 * [How can I automatically generate amplitudes for my Feynman diagrams to evaluate them with FeynCalc?](#auto_amps)
 * [FeynArts' functions CreateTopologies, InsertFields and Paint generate a lot of text output that makes my notebook difficult to read. How can I avoid this?](#faverbose)
+* [Why DiracTrace doesn't evaluate my expression?](#dtrace)
 
-### 
 
 ***
 
@@ -129,3 +129,7 @@ with
     Paint[diags, ColumnsXRows -> {2, 1}, Numbering -> None, SheetHeader -> False];
 
 and you will immediately see the difference.
+
+<a name="dtrace"/>
+### Why DiracTrace doesn't evaluate my expression?
+By default `DiracTrace` isn't immediately applied. This is because in practical computations one often doesn't evaluate the trace right away, either because one wants to work with the expression inside the trace first or because it is desirable to have the final result with an unevaluated trace. An immediate evaluation of DiracTrace can be invoked by setting the option `DiracTraceEvaluate` to `True` or by replacing `DiracTrace` with `TR`. For example, `DiracTrace[GA[mu, nu]]` remains unevaluated but `DiracTrace[GA[mu, nu],DiracTraceEvaluate -> True]` or `TR[GA[mu, nu]]` are evaluated immediately.
