@@ -1,5 +1,7 @@
 [[Home]]
 
+[[News]]
+
 [[Changelog]]
 
 [[Installation]]
