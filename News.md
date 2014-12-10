@@ -1,0 +1,60 @@
+# Project news
+
+### November 10, 2014
+
+* FeynCalc wiki on GitHub is now online
+
+### October 11, 2014
+
+* Established an unofficial mirror of T. Hahn's FeynArts on GitHub to follow the development progress in a more convenient way.
+
+### September 17, 2014
+
+* FeynCalc's repository was conveted from CVS to Git and is now publicly available on GitHub
+
+###
+
+# Developlment progress
+
+This log should provide a rough overview of the FeynCalc development on GitHub. Note that we are not going
+to explaing every single commit but only focus on the important changes in the source code.
+
+### December 9, 2014
+
+* Handling of algebraic simplifications for Dirac matrices in `DiracTrick` has been reworked to improve performance and provide better support for the Breitenlohner-Maison-'t Hooft-Veltman scheme.
+
+* Fixed a bug in `PowerSimplify` [reported](http://www.feyncalc.org/forum/0815.html) by Sun Qingfeng
+
+### November 26, 2014
+
+* Improved `EpsEvaluate` to always expand sums of momenta as [requested](http://www.feyncalc.org/forum/0812.html) by Lingxiao Xu.
+
+### November 13-11, 2014
+
+* Improved TraditionalForm formatting of metric tensors, vectors, Dirac matrices, Dirac slashes and scalar   products. Now all 4- and D-4-dimensional quantities are displayed with a bar or a hat respectively on top of the symbol. The D-dimensional quantities remain as they are. This change allows to easily distinguish between D- , 4- and D-4-dimensional objects without deactivating TraditionalForm.
+
+* Introduced `FeynCalcInternal` shortcuts for D-4-dimensional metric tensors (`MTE`), vectors (`FVE`), Dirac matrices (`GAE`), Dirac slashes (`GSE`) and scalar products (`SPE`).
+
+### October 26, 2014
+
+* Extended polarization vectors to allow for vectors that are not transverse, i.e. not orthogonal to their momentum. This behavior is controlled by the option `Transversality` that applies to `Polarization` and `PolarizationVector`.
+
+### October 22, 2014
+
+* Added examples of computing QCD quark self-energy at one loop and explicitly verifying Furrry's theorem in QED at one loop for one and three photons.
+
+### September 28, 2014
+
+* Introduced a new experimental function `FCRenameDummyIndices` that can rename dummy Lorentz and SU(N) indices wihtout invoking `Contract` or `DiracSimplify`.
+
+### September 2, 2014
+
+* Introduced FCPrint, a new universal function for debug output.
+* Added a new option `SirlinRelations` that controls whether `DiracSimplify` uses Sirlin's relations to simplify spinor chains.
+
+### June 6, 2014
+
+* Started to implement unit tests (via MUnit).
+
+### May 15, 2014
+* Fixed a bug in `ComplexConjugate` [reported](http://www.feyncalc.org/forum/0773.html) by Sun.
