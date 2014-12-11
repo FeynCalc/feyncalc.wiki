@@ -19,6 +19,10 @@
 This log should provide a rough overview of the FeynCalc development on GitHub. Note that we are not going
 to explaing every single commit but only focus on the important changes in the source code.
 
+### December 10, 2014
+
+* Added typesetting for `AlphaStrong` (QCD coupling constant) and `AlphaFS` (fine-structure constant).
+
 ### December 9, 2014
 
 * Handling of algebraic simplifications for Dirac matrices in `DiracTrick` has been reworked to improve performance and provide better support for the Breitenlohner-Maison-'t Hooft-Veltman scheme.
