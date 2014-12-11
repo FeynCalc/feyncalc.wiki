@@ -53,7 +53,7 @@ to explaing every single commit but only focus on the important changes in the s
 
 ### September 2, 2014
 
-* Introduced FCPrint, a new universal function for debug output.
+* Introduced `FCPrint`, a new universal function for debug output.
 * Added a new option `SirlinRelations` that controls whether `DiracSimplify` uses Sirlin's relations to simplify spinor chains.
 
 ### June 6, 2014
