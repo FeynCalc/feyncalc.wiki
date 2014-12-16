@@ -10,6 +10,10 @@ If you discover bugs in FeynCalc, you can report them on the [mailing list](http
 * your FeynCalc version (e.g. FeynCalc 8.2)
 * precise steps to reproduce the bug
 
+When you include output from Mathematica notebooks in your e-mail, please do so with disabled typesetting. Otherwise it is very difficult to read. To disable the typesetting you just need to evaluate `FI` once. For example,
+`FI; Tr[GA[i,j]]` returns `4*Pair[LorentzIndex[i], LorentzIndex[j]]` which is much more readable than 
+`4 Overscript[g, _]^(ij)` that you get when the typesetting is enabled. The typesetting can be reenabled by evaluating `FC`.
+
 
 ## E-mail contact
 
