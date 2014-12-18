@@ -14,7 +14,7 @@
 
 ###
 
-# Developlment progress
+# Development progress
 
 This log should provide a rough overview of the FeynCalc development on GitHub. Note that we are not going
 to explaing every single commit but only focus on the important changes in the source code.
