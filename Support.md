@@ -14,6 +14,9 @@ When you include output from Mathematica notebooks in your e-mail, please do so 
 `FI; Tr[GA[i,j]]` returns `4*Pair[LorentzIndex[i], LorentzIndex[j]]` which is much more readable than 
 `4 Overscript[g, _]^(ij)` that you get when the typesetting is enabled. The typesetting can be reenabled by evaluating `FC`.
 
+## Feedback and suggestions
+
+We are always eager to hear how you use FeynCalc for you work and what features you would like to see in the upcoming releases. Even though we have a pretty large internal ToDo list, knowing that a certain feature is needed by many users will give us additional motivation to implement it sooner.
 
 ## E-mail contact
 
