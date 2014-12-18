@@ -14,6 +14,8 @@
 <a name="stable_version"/>
 ## Stable version
 
+Stable version is the latest official release of FeynCalc. We don't have fixed development cycles so that the stable version may be outdated and the issues found there already fixed in the development version.
+
 <a name="st_automatic_installation"/>
 ### Automatic installation
 
@@ -33,7 +35,10 @@ Finally, rename *feyncalc-Release-X_X_X_X* to *HighEnergyPhysics*.
 <a name="development_version"/>
 ## Development version
 
-**Please note that despite thorough testing the development version may contain bugs and incomplete or untested features!**
+Development version is the content of the master branch in the [Git repository](https://github.com/FeynCalc/feyncalc) of FeynCalc. It contains all the fixes and new features that were implemented since the last stable release. In the development process we use a growing number of [unit tests](https://github.com/FeynCalc/feyncalc/tree/master/FeynCalc/fctests) to ensure that the changes in the code do not break existing behavior or introduce new bugs. **However, despite thorough testing the development version may still contain bugs and incomplete or untested features.**
+
+**You can greatly help FeynCalc developers by testing the development version and reporting issues with it!**
+
 
 <a name="dev_automatic_installation"/>
 ### Automatic installation
@@ -93,5 +98,4 @@ The following way of installing FeynCalc on Linux is the most useful one if you 
 <a name="old_versions"/>
 ## Old versions
 
-* Old FeynCalc versions are avaialbe [here](http://www.feyncalc.org/download/). Please note that the old versions will most
-likely not work with the recent releases of Mathematica. **We do not offer any support for the old versions.**
+* Old FeynCalc versions are avaialbe on the [Releases](https://github.com/FeynCalc/feyncalc/releases) page. Please note that the old versions most likely will not work with the recent releases of Mathematica. **We do not offer any support for the old versions.**
