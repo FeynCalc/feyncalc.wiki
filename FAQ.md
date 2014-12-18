@@ -11,6 +11,8 @@
 * [How can I automatically generate amplitudes for my Feynman diagrams to evaluate them with FeynCalc?](#auto_amps)
 * [FeynArts' functions CreateTopologies, InsertFields and Paint generate a lot of text output that makes my notebook difficult to read. How can I avoid this?](#faverbose)
 * [Why DiracTrace doesn't evaluate my expression?](#dtrace)
+* [What is the relation between FeynCalc and FormCalc?](#fcfc)
+
 
 
 ***
@@ -133,3 +135,12 @@ and you will immediately see the difference.
 <a name="dtrace"/>
 ### Why DiracTrace doesn't evaluate my expression?
 By default `DiracTrace` isn't immediately applied. This is because in practical computations one often doesn't evaluate the trace right away, either because one wants to work with the expression inside the trace first or because it is desirable to have the final result with an unevaluated trace. An immediate evaluation of DiracTrace can be invoked by setting the option `DiracTraceEvaluate` to `True` or by replacing `DiracTrace` with `TR`. For example, `DiracTrace[GA[mu, nu]]` remains unevaluated but `DiracTrace[GA[mu, nu],DiracTraceEvaluate -> True]` or `TR[GA[mu, nu]]` are evaluated immediately.
+
+<a name="fcfc"/>
+### What is the relation between FeynCalc and FormCalc?
+
+[FormCalc](http://www.feynarts.de/formcalc/) is a Mathematica package for calculating Feynman diagrams developed by Thomas Hahn ([hep-ph/9807565](http://arxiv.org/abs/hep-ph/9807565)). For performance reasons, most of the computations are done using [FORM](http://www.nikhef.nl/~form/). However, the input and output are handled by Mathematica, so that the
+user doesn't really need to know FORM in order to use FormCalc. A nice feature of FormCalc is the seamless integration with FeynArts, i.e. FormCalc can evaluate FeynArts diagrams out of the box. This is not surprising since both packages are mainly developed by the same person. 
+
+Despite the similarity in the names and the fact that both tools are used for doing similar things, FeynCalc and FormCalc are not related to each other in
+any way. Both are independent projects developed by different people.
