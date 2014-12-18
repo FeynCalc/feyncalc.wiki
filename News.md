@@ -21,6 +21,10 @@ to explaing every single commit but only focus on the important changes in the s
 
 ### December 10, 2014
 
+* Fixed a bug in `FourDivergence` (actually in `Contract`) [reported](http://www.feyncalc.org/forum/0755.html) by Sun.
+
+### December 10, 2014
+
 * Added typesetting for `AlphaStrong` (QCD coupling constant) and `AlphaFS` (fine-structure constant).
 
 ### December 9, 2014
