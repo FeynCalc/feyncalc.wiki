@@ -19,6 +19,15 @@
 This log should provide a rough overview of the FeynCalc development on GitHub. Note that we are not going
 to explaing every single commit but only focus on the important changes in the source code.
 
+### December 15, 2014
+
+* Adjusted the typesetting of SU(N) objects such that adjoint indices are now always upstairs while the fundamental indices are downstairs.
+* Added additional SU(N) objects to work with SU(N) T-matrices that have explicit fundamental indices. See
+the (announcement)[http://www.feyncalc.org/forum/0843.html] on the mailing list for more details.
+* Added examples for computing 2->2 tree level parton processes in QCD.
+* Imporved DoPolarizationSums to handle massive and massless vector bosons in a proper way. See
+the (announcement)[http://www.feyncalc.org/forum/0843.html] on the mailing list for more details.
+
 ### December 10, 2014
 
 * Fixed a bug in `FourDivergence` (actually in `Contract`) [reported](http://www.feyncalc.org/forum/0755.html) by Sun.
