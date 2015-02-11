@@ -74,13 +74,38 @@ The patch is applied by the ```FAPatch``` function. Have a look at the [source c
 
 <a name="fatofc"/>
 ## Evaluating the output of FeynArts in FeynCalc
-In general, the amplitudes produced by FeynArts cannot be directly evaluated by FeynCalc. However, it is always possible to convert the FeynArts output into the form required by FeynCalc.
+In general, the amplitudes produced by FeynArts cannot be directly evaluated by FeynCalc. However, it is always possible to convert the FeynArts output into the form required by FeynCalc. Let us denote the output of `CreateFeynAmp` with `feynAmp`. 
 
-Here we collect the corresponding replacement rules and explain why they are necessary. We denote the output of `CreateFeynAmp` with `feynAmp` First of all, we use `FCPrepareFAAmp` (needed only for FeynCalc 9.0 or later) to convert some FeynArts functions to their FeynCalc counterparts.  Then, we replace `FAFeynAmpList` by an ordinary `List`. Extracting the third element from each sublist  of this list we finally obtain a list of the amplitudes that correspond to our diagrams.
+### Semi-automatic method
+
+In FeynCalc 9.0 or later a new function `FCPrepareFAAmp` significantly facilitates the conversion by doing the most common replacements. After aplying it to the output of FeynArts,
+we need to replace `FAFeynAmpList` by an ordinary `List`. Extracting the third element from each sublist  of this list we finally obtain a list of the amplitudes that correspond to our diagrams.
 
     feynAmpNext = Map[ReplaceAll[#, FeynAmp[_, _, amp_, ___] :> amp] &, Apply[List, FCPrepareFAAmp[feynAmp]]]
 
-The resulting amplitudes inside `feynAmpNext` are still not ready to be evaluated by FeynCalc. Depending on the process, some or possibly all of the following replacements are necessary.
+At least for QED and QCD the resulting amplitudes inside `feynAmpNext` are almost ready to be evaluated by FeynCalc. 
+
+* FeynArts splits fermion-fermion-boson vertices into pieces of left- and right-handed chirality. This is sometimes not really needed, for example if we want to compute some unpolarized matrix elements in pure QCD or QED. The splitting can be undone by running `FCPrepareFAAmp` with the option `UndoChiralSplittings->True`.
+
+* For diagrams that contain coloured objects, `SumOver` usually indicates the summation over color indices of the external coloured particles. It is useful to have a look at that, but it is not need in FeynCalc. Thus,
+it's fine to get rid of it via `SumOver[__]:>1`
+
+* In FeynArts each polarization vector contains an additonal argument that specifies the type of the field it belongs to. FeynCalc doesn't have that but assumes that the user will choose the correct polarization sum when it comes to squaring the matrix element. In FeynCalc 9.0 polarization vectors are not transverse by default. If this is required (e.g. for external gluons or photons), the user can activate this via the rule
+`Polarization[x_,y_]:>Polarization[x, y, Transversality->True]`
+
+* Incoming, outgoing and loop momenta are given standard names like `LoopMom1`, `IncMom2`, `OutMom3` etc. It might be useful to rename those to something more meaningful.
+
+The following code shows how the tree level amplitude for the g g -> q qbar process is converted from FeynArts to FeynCalc
+
+```Map[ReplaceAll[#, FeynAmp[_, _, amp_, ___] :> amp] &,
+Apply[List, FCPrepareFAAmp[CreateFeynAmp[diagsGGToQiQBari,
+Truncated -> False],UndoChiralSplittings->True]]]/.{SumOver[__]:>1,
+Polarization[x_,y_]:>Polarization[x, y,
+Transversality->True]}/.{InMom1->k1,InMom2->k2,OutMom1->p1,OutMom2->p2};```
+
+### Manual method
+
+For those who prefer to convert each process by hand, here we collect the corresponding replacement rules and explain why they are necessary.
 
 * As of now, all spinors in FeynCalc are Dirac spinors, while FeynArts e.g. allows also for Majorana spinors.
 
@@ -99,9 +124,11 @@ The resulting amplitudes inside `feynAmpNext` are still not ready to be evaluate
 
     `feynAmpNext // ReplaceAll[#, {FourMomentum[Incoming, 1] -> p1, FourMomentum[Incoming, 2] -> p2, FourMomentum[Outgoing, 1] -> p3, FourMomentum[Outgoing, 2] -> p4, FourMomentum[Internal, 1]-> l}]&`
 
-* In FeynArts all indices have a common head `Index`, while the first argument specifies the type of the index (`Lorentz` for Lorentz indices, `Gluon` for SU(N) adjoint indices, `Colour` for SU(N) fundamental indices). In FeynCalc each index type has its own head (e.g. `LorentzIndex` for Lorentz indices, `SUNIndex` for SU(N) adjoint indices). This rule takes care about the conversion.
+* In FeynArts all indices have a common head `Index`, while the first argument specifies the type of the index (`Lorentz` for Lorentz indices, `Gluon` for SU(N) adjoint indices, `Colour` for SU(N) fundamental indices). In FeynCalc each index type has its own head (e.g. `LorentzIndex` for Lorentz indices, `SUNIndex` for SU(N) adjoint indices and `SUNFIndex` for SU(N) fundamental indices). This rule takes care about the conversion.
 
-  `feynAmpNext // ReplaceAll[#, {Index[Lorentz, x_] :> LorentzIndex[ToExpression["Lor" <> ToString[x]]], Index[Gluon, x_] :> SUNIndex[ToExpression["Glu" <> ToString[x]]], Index[Colour, x_] :> ToExpression["Col" <> ToString[x]]}]&`
+  `feynAmpNext // ReplaceAll[#, {Index[Lorentz, x_] :> LorentzIndex[ToExpression["Lor" <> ToString[x]]], Index[Gluon, x_] :> SUNIndex[ToExpression["Glu" <> ToString[x]]], Index[Colour, x_] :> SUNFIndex[ToExpression["Col" <> ToString[x]]}]]&`
+
+  Note that SUNFIndex is available only in the version 9 and above.
 
 * In FeynArts each polarization vector contains an additonal argument that specifies the type of the field it belongs to. FeynCalc doesn't have that but assumes that the user will choose the correct polarization sum when it comes to squaring the matrix element. 
 
@@ -109,28 +136,17 @@ The resulting amplitudes inside `feynAmpNext` are still not ready to be evaluate
 
   Note that until the version 9, all polarization vectors in FeynCalc are transverse. In FeynCalc 9 polarization vectors are not transverse by default. Transversality is enforced by setting the option `Transversality` to `True`, e.g.
 
-    `feynAmpNext // ReplaceAll[#, {PolarizationVector[_, x_, y_] :> PolarizationVector[x, y], Conjugate[PolarizationVector][_, x_, y_] :> Conjugate[PolarizationVector[x, y]]}]&`
+    `feynAmpNext // ReplaceAll[#, {PolarizationVector[_, x_, y_] :> PolarizationVector[x, y,Transversality->True], Conjugate[PolarizationVector][_, x_, y_] :> Conjugate[PolarizationVector[x, y,Transversality->True]]}]&`
 
 * In FeynArts summations over indices are indicated by `SumOver`. FeynCalc doesn't need that since double indices are always assumed to be summed over. Special care might be needed when Einstein's convention is not applicable, e.g. because one has to sum over more than two indices.
 
     `feynAmpNext // ReplaceAll[#, {SumOver[__] :> 1}]&`
 
-* In FeynArts `SUNT[a,i,j]` is used to denote a color matrix in the fundamental representation with the explicit fundamental indices `i` and `j`, i.e. T^a_{ij}. FeynCalc doesn't support handling explicit fundamental indices out of the box, which is why some care is needed here. Furthermore, in FeynCalc `SUNT[a,b,c]` denotes a chain of color matrices in the fundamental representation with the color indices `a`, `b` and `c`, i.e. T^a T^b T^c. To avoid any confusion, it is useful to first introduce a new  object `SUNTE[{a},i,j]` that represents T^a_{ij}
+* In FeynArts `SUNT[a,i,j]` is used to denote a color matrix in the fundamental representation with the explicit fundamental indices `i` and `j`, i.e. T^a_{ij}. In FeynCalc such an object is called `SUNTF`.
 
-    `feynAmpNext // ReplaceAll[#, {SUNT[a_, i_, j_] :> SUNTE[{SUNIndex[a]}, SUNIndex[i], SUNIndex[j]]}]&`
+    `feynAmpNext // ReplaceAll[#, {SUNT[a_, i_, j_] :> `SUNTF`[a,i,j]&`
 
-  Then one can define a simple function `SUNTESimplify` to handle such objects in a consistent way
-
-    `SUNTESimplify[ex_] := ex //. {SUNTE[{x__}, i_, j_] SUNTE[{y__}, j_, k_] :> SUNTE[{x, y}, i, k], 
-    SUNDelta[x_, y_] SUNTE[{x_}, a1_, b1_] SUNTE[{y_}, a2_, b2_] :> SUNTE[{x}, a1, b1] SUNTE[{x}, a2, b2], 
-    SUNTE[{x__}, i_, i_] :> SUNSimplify[SUNTrace[SUNT[x]], Explicit -> True, SUNNToCACF -> False]};`
-
- For aesthetic reasons one may also introduce a proper typesetting for `SUNTE`
-
-    `SUNTE /: MakeBoxes[SUNTE[{a__}, b_, c_], TraditionalForm] := SubsuperscriptBox["T", 
-   RowBox[{ToBoxes[UnderBar[b]], ToBoxes[UnderBar[c]]}], ToBoxes[{a}, TraditionalForm]];`
-
-    `SUNTE /: MakeBoxes[SUNTE[{a__}, SUNIndex[b_], SUNIndex[c_]], TraditionalForm] := SubsuperscriptBox["T", RowBox[{ToBoxes[UnderBar[b]], ToBoxes[UnderBar[c]]}], ToBoxes[{a}, TraditionalForm]];`
+  Note that `SUNTF` is avaialble only in FeynCalc 9.0 and above.
 
 <a name="fa_mirror"/>
 ## The feynarts-mirror repository
