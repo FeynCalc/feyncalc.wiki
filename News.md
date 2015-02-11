@@ -27,6 +27,7 @@ the [announcement](http://www.feyncalc.org/forum/0843.html) on the mailing list 
 * Added examples for computing 2->2 tree level parton processes in QCD.
 * Imporved DoPolarizationSums to handle massive and massless vector bosons in a proper way. See
 the [announcement](http://www.feyncalc.org/forum/0843.html) on the mailing list for more details.
+* Updated `FCPrepareFAAmp` to handle the main steps in converting the output of FeynArts to FeynCalc. See the updated wiki [page](https://github.com/FeynCalc/feyncalc/wiki/FeynArts#fatofc) for more details.
 
 ### December 10, 2014
 
