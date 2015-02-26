@@ -10,6 +10,7 @@
 * [How can I get a complete list of FeynCalc objects?](#list_of_objects)
 * [How can I automatically generate amplitudes for my Feynman diagrams to evaluate them with FeynCalc?](#auto_amps)
 * [FeynArts' functions CreateTopologies, InsertFields and Paint generate a lot of text output that makes my notebook difficult to read. How can I avoid this?](#faverbose)
+* [What are the sign conventions used in FeynArts?](#fasigns)
 * [Why DiracTrace doesn't evaluate my expression?](#dtrace)
 * [What is the relation between FeynCalc and FormCalc?](#fcfc)
 
@@ -131,6 +132,23 @@ with
     Paint[diags, ColumnsXRows -> {2, 1}, Numbering -> None, SheetHeader -> False];
 
 and you will immediately see the difference.
+
+<a name="fasigns"/>
+### What are the sign conventions used in FeynArts?
+The ```CreateFeynAmp``` function of FeynArts generates ```-I*M``` multiplied by the value of ```PreFactor```, which is set to ```-I*(2Pi)^(-4 LoopNumber)``` by default. Hence, for a tree level diagram you will get ```-M``` as an output. To get ```I*M``` you need to change the value of ```PreFactor``` to ```-1```, i.e. use
+
+```CreateFeynAmp[diags, PreFactor -> -1]```
+
+As far as the signs in the vertices are conserned, FeynArts uses following
+conventions (here we have ```e=|e|>0``` and ```g=|g|>0```)
+* electron-electron-photon vertex is proportional to ```i e```
+* quark-quark-photon vertex is proportional to ```-i Q e```, where ```Q``` is 
+the electric charge of the quark, i.e. ```2/3``` for the up-type quarks and ```-1/3``` for
+the down type quarks
+* quark-quark-gluon vertex is proportional to ```-i g```
+
+The same vertex conventions are used e.g. in _Pokorski's Gauge Field Theories_. However,
+the conventions in _Peskin and Schroeder_ are different!
 
 <a name="dtrace"/>
 ### Why DiracTrace doesn't evaluate my expression?
