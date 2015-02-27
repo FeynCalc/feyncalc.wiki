@@ -19,7 +19,11 @@
 This log should provide a rough overview of the FeynCalc development on GitHub. Note that we are not going
 to explaing every single commit but only focus on the important changes in the source code.
 
-### December 15, 2014
+### February 27, 2015
+
+* Fixed a bug in `DoPolarizationSums` [reported](http://www.feyncalc.org/forum/0853.html) by Kyrylo Bondarenko.
+
+### February 10, 2015
 
 * Adjusted the typesetting of SU(N) objects such that adjoint indices are now always upstairs while the fundamental indices are downstairs.
 * Added additional SU(N) objects to work with SU(N) T-matrices that have explicit fundamental indices. See
