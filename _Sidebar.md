@@ -12,4 +12,6 @@
 
 [[FeynArts]]
 
+[[Literature]]
+
 [[Support]]
