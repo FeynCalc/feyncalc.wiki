@@ -30,7 +30,6 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
 and download the most recent *Release_X_X_X_X.zip* file (currently it is [Release_8_2_0_0.zip](https://github.com/FeynCalc/feyncalc/archive/Release-8_2_0_0.zip) ).
 
 * Copy the *feyncalc-Release-X_X_X_X* directory from the zip file to the *Applications* directory inside ```$UserBaseDirectory```  (evaluate ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` in Mathematica).
-Finally, rename *feyncalc-Release-X_X_X_X* to *HighEnergyPhysics*.
 
 <a name="development_version"/>
 ## Development version
@@ -71,27 +70,25 @@ The following way of installing FeynCalc on Linux is the most useful one if you 
 
     `git clone https://github.com/FeynCalc/feyncalc.git`
 
-* Create a symlink to _HighEnergyPhysics_
+* Create a symlink to _FeynCalc_
 
-    `ln -s feyncalc/FeynCalc HighEnergyPhysics`
-
-* Create another symlink to prevent PHI from failing to load because of the non-standard FeynCalc directory
-
-    `cd feyncalc`
-
-    `ln -s FeynCalc HighEnergyPhysics`
+    `ln -s feyncalc/FeynCalc FeynCalc`
 
 * As long as you don't edit the source code yourself, you should always be able to update to the latest revision via
-
-    `cd ~/.Mathematica/Applications/HighEnergyPhysics`
-
-    `git pull origin master`
-
+    ``` 
+    cd ~/.Mathematica/Applications/FeynCalc
+    git pull origin master
+    ```
 <a name="loading_feyncalc"/>
 ## Loading FeynCalc
-* To load FeynCalc run
+* To load FeynCalc 9 or newer run
+
+    ```<<FeynCalc` ```
+
+* To load FeynCalc older than version 9 run
 
     ```<<HighEnergyPhysics`FeynCalc` ```
+
 
 * If you want to use FeynCalc with FeynArts, you need to [patch FeynArts](https://github.com/FeynCalc/feyncalc/wiki/FeynArts) first.
 
