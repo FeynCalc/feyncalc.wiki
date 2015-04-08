@@ -116,7 +116,7 @@ Second, you can prevent FeynArts from printing info messages by setting
 
     $FAVerbose=0;
 
-Finally, as far as the graphical output via Paint is concerned, you can use the options ```Numbering``` and ```SheetHeader``` to control the amount of additional information when visualizing your diagrams. Last but not least, using the ```ColumnsXRows``` option can make the diagrams look bigger and thus more readable. Compare  the output of 
+Finally, as far as the graphical output via ```Paint``` is concerned, you can use the options ```Numbering``` and ```SheetHeader``` to control the amount of additional information when visualizing your diagrams. Last but not least, using the ```ColumnsXRows``` option can make the diagrams look bigger and thus more readable. Compare  the output of 
 
     tops = CreateTopologies[0, 2 -> 2]
     diags = InsertFields[tops, {F[2, {1}], -F[2, {1}]} -> {F[2, {1}], -F[2, {1}]}, 
@@ -139,7 +139,7 @@ The ```CreateFeynAmp``` function of FeynArts generates ```-I*M``` multiplied by 
 
 ```CreateFeynAmp[diags, PreFactor -> -1]```
 
-As far as the signs in the vertices are conserned, FeynArts uses following
+As far as the signs in the vertices are concerned, FeynArts uses following
 conventions (here we have ```e=|e|>0``` and ```g=|g|>0```)
 * electron-electron-photon vertex is proportional to ```i e```
 * quark-quark-photon vertex is proportional to ```-i Q e```, where ```Q``` is 
