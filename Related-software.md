@@ -65,6 +65,10 @@ certain or all results obtained by FeynCalc
  * Homepage: http://science.sander.su/FIRE.htm
  * License: GPL
 
+* LiteRed
+ * Homepage: http://www.inp.nsk.su/~lee/programs/LiteRed/
+ * License: GPL
+
 * xloops
  * Homepage: http://wwwthep.physik.uni-mainz.de/~xloops/
  * License: GPL
