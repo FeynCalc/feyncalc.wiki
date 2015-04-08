@@ -1,7 +1,8 @@
 ## Table of Contents
 * [What is FeynArts?](#what)
 * [Using FeynArts with FeynCalc](#fa_plus_fc)
-* [Patching FeynArts for FeynCalc](#patching_fa)
+* [Patching FeynArts for FeynCalc 9](#patching_fa2)
+* [Patching FeynArts for FeynCalc 8.2](#patching_fa)
 * [Using patched and unpatched FeynArts on the same system](#using_fa)
 * [Technical details](#technical_fa)
 * [Evaluating the output of FeynArts in FeynCalc](#fatofc)
@@ -27,8 +28,36 @@ The preferred way of using FeynArts with FeynCalc is to patch FeynArts, such tha
 
 To apply the patch it is sufficient to put the unpatched FeynArts inside the FeynCalc directory and load FeynCalc together with the PHI module. FeynCalc will ask for confirmation and then modify the files in the  FeynArts directory. After restarting Mathematica and reloading FeynCalc it will detect the patched FeynArts and load it automatically. Since patched FeynArts resides inside the FeynCalc directory it is still possible to have the original FeynArts as a usual package and use it separately.
 
+<a name="patching_fa2"/>
+## Patching FeynArts for FeynCalc 9
+
+Here is the step by step guide for patching FeynArts:
+
+* Download the [latest version](http://www.feynarts.de/) of FeynArts and put *FeynArts* into
+your *FeynCalc* directory. If you don't know where it is, load FeynCalc and evaluate
+
+    ``` $FeynCalcDirectory ```
+
+* Start Mathematica and type
+
+    ```
+    $LoadFeynArts = True;
+    <<FeynCalc`; 
+    ```
+
+* A dialog asking if you want to patch FeynArts will appear. Hit OK. Wait until the patching process finishes. 
+
+* Restart Mathematica kernel and try to load just FeynCalc and FeynArts. There should be no warning messages of any kind.
+    ```
+    Quit[];
+    ```
+
+    ```    
+    $LoadFeynArts = True;
+    <<FeynCalc`; 
+    ```
 <a name="patching_fa"/>
-## Patching FeynArts for FeynCalc
+## Patching FeynArts for FeynCalc 8.2
 
 Here is the step by step guide for patching FeynArts:
 
