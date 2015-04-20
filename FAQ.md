@@ -4,6 +4,7 @@
 * [Why should I use FeynCalc when there are other tools that can compute Feynman diagrams faster and easier?](#why_feyncalc)
 * [Why would one use "slow" Mathematica for algebraic manipulations when you can take FORM?]
 (#why_not_form)
+* [What is the relation between FeynCalc and FormCalc?](#fcfc)
 * [Is FeynCalc used in professional research?](#cit)
 * [Does FeynCalc support working in other spacetime dimensions than 4?](#other_dims)
 * [What do "FeynCalcExternal", "FCI", "FeynCalcExternal" and "FCE" mean?](#fci_fce)
@@ -12,9 +13,8 @@
 * [FeynArts' functions CreateTopologies, InsertFields and Paint generate a lot of text output that makes my notebook difficult to read. How can I avoid this?](#faverbose)
 * [What are the sign conventions used in FeynArts?](#fasigns)
 * [Why DiracTrace doesn't evaluate my expression?](#dtrace)
-* [What is the relation between FeynCalc and FormCalc?](#fcfc)
-
-
+* [Can I use FeynCalc's tensors together with Mathematica's tensors (e.g. `KroneckerDelta`, `LeviCivitaTensor`)  and tensor functions (e.g. `TensorContract`, `TensorTranspose`, `TensorProduct`)?](#mtensors)
+* [Why there is no Kronecker delta in FeynCalc?] (#kronecker)
 
 ***
 
@@ -54,9 +54,14 @@ add features that are required for your computation but are not available in the
 
 When it comes to algebraic manipulations that are common in QFT computations, FORM is indeed a valid  alternative to Mathematica, in particular in terms of performance. Unfortunately, FORM doesn't provide any convenient interface to interact with the user. While this is fine if you write code for a particular computation, a general framework would inevitably require some kind of wrapper that generates FORM code out of user's input and converts FORM output to the something more readable. While similar approaches have been successfully employed by different developers, we believe that choosing Mathematica over FORM doesn't  automatically make FeynCalc slower than similar software tools. If the performance of FeynCalc is really an issue for you, you still can use FeynCalcFormLink to let FORM evaluate parts of your code and return the result back to FeynCalc.
 
+<a name="fcfc"/>
+### What is the relation between FeynCalc and FormCalc?
 
+[FormCalc](http://www.feynarts.de/formcalc/) is a Mathematica package for calculating Feynman diagrams developed by Thomas Hahn ([hep-ph/9807565](http://arxiv.org/abs/hep-ph/9807565)). For performance reasons, most of the computations are done using [FORM](http://www.nikhef.nl/~form/). However, the input and output are handled by Mathematica, so that the
+user doesn't really need to know FORM in order to use FormCalc. A nice feature of FormCalc is the seamless integration with FeynArts, i.e. FormCalc can evaluate FeynArts diagrams out of the box. This is not surprising since both packages are mainly developed by the same person. 
 
-
+Despite the similarity in the names and the fact that both tools are used for doing similar things, FeynCalc and FormCalc are not related to each other in
+any way. Both are independent projects developed by different people.
 
 <a name="cit"/>
 ### Is FeynCalc used in professional research?
@@ -154,11 +159,10 @@ the conventions in _Peskin and Schroeder_ are different!
 ### Why DiracTrace doesn't evaluate my expression?
 By default `DiracTrace` isn't immediately applied. This is because in practical computations one often doesn't evaluate the trace right away, either because one wants to work with the expression inside the trace first or because it is desirable to have the final result with an unevaluated trace. An immediate evaluation of DiracTrace can be invoked by setting the option `DiracTraceEvaluate` to `True` or by replacing `DiracTrace` with `TR`. For example, `DiracTrace[GA[mu, nu]]` remains unevaluated but `DiracTrace[GA[mu, nu],DiracTraceEvaluate -> True]` or `TR[GA[mu, nu]]` are evaluated immediately.
 
-<a name="fcfc"/>
-### What is the relation between FeynCalc and FormCalc?
+<a name="mtensors"/>
+### Can I use FeynCalc's tensors together with Mathematica's tensors (e.g. `KroneckerDelta`, `LeviCivitaTensor`)  and tensor functions (e.g. `TensorContract`, `TensorTranspose`, `TensorProduct`)?
+No, you cannot mix those objects. FeynCalc's tensor functions like `Contract` can work properly only with tensors that are defined in FeynCalc (i.e. `FV`, `MTD`, `TensorFunction`). The same goes for Mathematica's `TensorContract` applied to FeynCalc`s tensors. Trying to combine tensors from Mathematica and FeynCalc will either not evaluate at all or produce wrong results.
 
-[FormCalc](http://www.feynarts.de/formcalc/) is a Mathematica package for calculating Feynman diagrams developed by Thomas Hahn ([hep-ph/9807565](http://arxiv.org/abs/hep-ph/9807565)). For performance reasons, most of the computations are done using [FORM](http://www.nikhef.nl/~form/). However, the input and output are handled by Mathematica, so that the
-user doesn't really need to know FORM in order to use FormCalc. A nice feature of FormCalc is the seamless integration with FeynArts, i.e. FormCalc can evaluate FeynArts diagrams out of the box. This is not surprising since both packages are mainly developed by the same person. 
-
-Despite the similarity in the names and the fact that both tools are used for doing similar things, FeynCalc and FormCalc are not related to each other in
-any way. Both are independent projects developed by different people.
+<a name="kronecker"/>
+### Why there is no Kronecker delta in FeynCalc?
+FeynCalc doesn't really distinguish between upper and lower Lorentz indices. This is perfectly fine as long as you're working with manifestly Lorentz covariant expressions where Einstein summation convention is understood (which is normally the case in relativistic, manifestly Lorentz covariant QFTs like QED, QCD etc.). Hence, instead of Kronecker's delta you would use the metric tensor `MT[mu,nu]` (in 4-dimensions) or `MTD[mu,nu]` (in D-dimensions). This is not surprising since the Minkowskian Kronecker delta is just the metric tensor with one index up and the other down. If one of those indices is a dummy index, you can always pull it upstairs or downstairs, thus converting your Kronecker delta into metric tensor with both indices up or down.
