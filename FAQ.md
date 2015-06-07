@@ -15,6 +15,8 @@
 * [Why DiracTrace doesn't evaluate my expression?](#dtrace)
 * [Can I use FeynCalc's tensors together with Mathematica's tensors (e.g. `KroneckerDelta`, `LeviCivitaTensor`)  and tensor functions (e.g. `TensorContract`, `TensorTranspose`, `TensorProduct`)?](#mtensors)
 * [Why there is no Kronecker delta in FeynCalc?] (#kronecker)
+* [FeynCalc denotes all spinors with a phi letter. How do I distinguish between u, ubar, v and vbar?](#spinors)
+
 
 ***
 
@@ -166,3 +168,11 @@ No, you cannot mix those objects. FeynCalc's tensor functions like `Contract` ca
 <a name="kronecker"/>
 ### Why there is no Kronecker delta in FeynCalc?
 FeynCalc doesn't really distinguish between upper and lower Lorentz indices. This is perfectly fine as long as you're working with manifestly Lorentz covariant expressions where Einstein summation convention is understood (which is normally the case in relativistic, manifestly Lorentz covariant QFTs like QED, QCD etc.). Hence, instead of Kronecker's delta you would use the metric tensor `MT[mu,nu]` (in 4-dimensions) or `MTD[mu,nu]` (in D-dimensions). This is not surprising since the Minkowskian Kronecker delta is just the metric tensor with one index up and the other down. If one of those indices is a dummy index, you can always pull it upstairs or downstairs, thus converting your Kronecker delta into metric tensor with both indices up or down.
+
+<a name="spinors"/>
+### FeynCalc denotes all spinors with a phi letter. How do I distinguish between u, ubar, v and vbar?
+FeynCalc (and FeynArts) figure out the type of the spinor depending on its
+position in the chain and the sign of its momentum. The first spinor in the chain
+with positive momentum is ubar (outgoing fermion) and if the momentum is negative it is vbar 
+(ingoing antifermion). Likewise, the last spinor in the chain with positive momentum is u (ingoing
+fermion) and if the momentum is negative it is v (outgoing antifermion).
