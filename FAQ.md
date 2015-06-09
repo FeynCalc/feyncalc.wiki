@@ -15,7 +15,10 @@
 * [Why DiracTrace doesn't evaluate my expression?](#dtrace)
 * [Can I use FeynCalc's tensors together with Mathematica's tensors (e.g. `KroneckerDelta`, `LeviCivitaTensor`)  and tensor functions (e.g. `TensorContract`, `TensorTranspose`, `TensorProduct`)?](#mtensors)
 * [Why there is no Kronecker delta in FeynCalc?] (#kronecker)
-* [FeynCalc denotes all spinors with a phi letter. How do I distinguish between u, ubar, v and vbar?](#spinors)
+* [FeynCalc denotes all spinors with a phi letter. How do I distinguish between u, ubar, v and vbar?]
+(#spinors)
+* [In FeynCalc the Lorentz indices of the epsilon tensor are sometimes replaced by 4-momenta. What does 
+this mean?](#eps)
 
 
 ***
@@ -176,3 +179,7 @@ position in the chain and the sign of its momentum. The first spinor in the chai
 with positive momentum is ubar (outgoing fermion) and if the momentum is negative it is vbar 
 (ingoing antifermion). Likewise, the last spinor in the chain with positive momentum is u (ingoing
 fermion) and if the momentum is negative it is v (outgoing antifermion).
+
+<a name="eps"/>
+### In FeynCalc the Lorentz indices of the epsilon tensor are sometimes replaced by 4-momenta. What does this mean?
+It is just a convention (also used e.g. in FORM) to denote contractions between 4-vectors and the epsilon tensor. So, `LC[mu, nu, rho][p]` is the same as `Contract[LC[mu, nu, rho, si] FV[p, si]]`. There is also a technical reason for using this notation. Writing conctractions without explicitly introducing dummy indices avoids the necessity to canonicalize the indices, e.g. to ensure that say `LC[mu, nu, rho, si] FV[p, si] - LC[mu, nu, rho, tau] FV[p, tau]` is indeed zero.
