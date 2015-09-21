@@ -8,7 +8,7 @@ The development version of FeynCalc is constantly getting new features that are 
 ## Examples
 
 We are continuously adding examples of computations from textbooks and papers that can be done with FeynCalc.
-The newest example files can be found in the [fcexamples](https://github.com/FeynCalc/feyncalc/tree/master/FeynCalc/fcexamples) directory of the FeynCalc repository. The available examples include
+The newest example files can be found in the [Examples](https://github.com/FeynCalc/feyncalc/tree/master/FeynCalc/Examples) directory of the FeynCalc repository. The available examples include
 
 ### QED
 
