@@ -74,6 +74,10 @@ The following way of installing FeynCalc on Linux is the most useful one if you 
 
     `ln -s feyncalc/FeynCalc FeynCalc`
 
+* Activate the documentation
+
+    `./feyncalc/use_documentation.sh`
+
 * As long as you don't edit the source code yourself, you should always be able to update to the latest revision via
     ``` 
     cd ~/.Mathematica/Applications/FeynCalc
