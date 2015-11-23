@@ -42,12 +42,14 @@ Development version is the content of the master branch in the [Git repository](
 <a name="dev_automatic_installation"/>
 ### Automatic installation
 
-* Run the following instruction in a Kernel or Notebook session of Mathematica
+* Run the following instruction in a Notebook session of Mathematica
 
-    ``` Import["http://users.ph.tum.de/ga57tah/feyncalc/FeynCalcInstallNightly.m"] ```
+    ``` 
+    Import["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]
+    InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
+    ```
 
-  The FeynCalc version behind this link gets updated automatically every day at 23 o'clock Central European
-  Time (UTC+1).
+  The FeynCalc version behind this link is the latest development snapshot from the official repository.
 
 <a name="dev_manual_installation"/>
 ### Manual installation
