@@ -49,15 +49,27 @@ Development version is the content of the master branch in the [Git repository](
     InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
     ```
 
-  The FeynCalc version behind this link is the latest development snapshot from the official repository.
+  The FeynCalc version behind this link is the latest development snapshot from the official repository. 
+
+  If the above code fails with `URLFetch::invhttp: SSL connect error` (e.g. on Mathematica 9 under OS X), try
+
+    ``` 
+    ImportString[URLFetch["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
+    InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
+    ```
 
 <a name="dev_manual_installation"/>
 ### Manual installation
 
-* Klick on the **Download ZIP** button in the right sidebar of the [main page](https://github.com/FeynCalc/feyncalc).
+* Download [this](https://github.com/FeynCalc/feyncalc/archive/master.zip) zip file.
 
-* Copy the *FeynCalc* directory from the zip file to the *Applications* directory inside ```$UserBaseDirectory```  (evaluate ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` in Mathematica).
-Finally, rename *FeynCalc* to *HighEnergyPhysics*.
+* Copy the *FeynCalc* directory from *feyncalc-master* in the zip file to the *Applications* directory inside ```$UserBaseDirectory```  (evaluate ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` in Mathematica).
+* Inside *FeynCalc* directory, rename the *DocOutput* directory to *Documentation*
+* To use the documentation with Mathematica 8 and 9, you need to disable the warning that appears when you open notebooks that were created with a newer version of Mathematica. This can be done with
+
+  ```
+  SetOptions[$FrontEnd, MessageOptions -> {"InsufficientVersionWarning" -> False}]
+  ```
 
 <a name="dev_manual_installation_with_git_on_linux"/>
 ### Manual installation with Git on Linux
