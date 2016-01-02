@@ -30,7 +30,7 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
 
     ``` 
     ImportString[URLFetch["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
-    InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
+    InstallFeynCalc[]
     ```
 
 <a name="st_manual_installation"/>
