@@ -21,7 +21,17 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
 
 * Run the following instruction in a Kernel or Notebook session of Mathematica
 
-    ``` Import["http://www.feyncalc.org/install.m"] ```
+    ``` 
+    Import["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]
+    InstallFeynCalc[]
+    ```
+
+  If the above code fails with `URLFetch::invhttp: SSL connect error` (e.g. on Mathematica 9 under OS X), try
+
+    ``` 
+    ImportString[URLFetch["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
+    InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
+    ```
 
 <a name="st_manual_installation"/>
 ### Manual installation
