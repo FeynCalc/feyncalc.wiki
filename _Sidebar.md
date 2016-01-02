@@ -2,7 +2,7 @@
 
 [[News]]
 
-[[Changelog]]
+[[Changelog](../../blob/master/Changelog.md)]
 
 [[Installation]]
 
