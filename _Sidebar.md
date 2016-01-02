@@ -2,7 +2,7 @@
 
 [[News]]
 
-[[Changelog](../../blob/master/Changelog.md)]
+[Changelog(../../blob/master/FeynCalc/Changelog.md)]
 
 [[Installation]]
 
