@@ -37,9 +37,16 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
 ### Manual installation
 
 * Go to the [release](https://github.com/FeynCalc/feyncalc/releases) section
-and download the most recent *Release_X_X_X_X.zip* file (currently it is [Release_8_2_0_0.zip](https://github.com/FeynCalc/feyncalc/archive/Release-8_2_0_0.zip) ).
+and download the most recent *Release_X_X_X_X.zip* file (currently it is [Release_9_0_0_0.zip](https://github.com/FeynCalc/feyncalc/archive/Release-9_0_0_0.zip) ).
 
-* Copy the *feyncalc-Release-X_X_X_X* directory from the zip file to the *Applications* directory inside ```$UserBaseDirectory```  (evaluate ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` in Mathematica).
+
+* Copy the *FeynCalc* directory from *feyncalc-Release-x_x_x_x* in the zip file to the *Applications* directory inside ```$UserBaseDirectory```  (evaluate ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` in Mathematica).
+* Inside *FeynCalc* directory, rename the *DocOutput* directory to *Documentation*
+* To use the documentation with Mathematica 8 and 9, you need to disable the warning that appears when you open notebooks that were created with a newer version of Mathematica. This can be done with
+
+  ```
+  SetOptions[$FrontEnd, MessageOptions -> {"InsufficientVersionWarning" -> False}]
+  ```
 
 <a name="development_version"/>
 ## Development version
@@ -112,11 +119,6 @@ The following way of installing FeynCalc on Linux is the most useful one if you 
 * To load FeynCalc 9 or newer run
 
     ```<<FeynCalc` ```
-
-* To load FeynCalc older than version 9 run
-
-    ```<<HighEnergyPhysics`FeynCalc` ```
-
 
 * If you want to use FeynCalc with FeynArts, you need to [patch FeynArts](https://github.com/FeynCalc/feyncalc/wiki/FeynArts) first.
 
