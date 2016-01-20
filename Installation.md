@@ -14,7 +14,7 @@
 <a name="stable_version"/>
 ## Stable version
 
-Stable version is the latest official release of FeynCalc. We don't have fixed development cycles so that the stable version may be outdated and the issues found there already fixed in the development version.
+Stable version is the latest official release of FeynCalc. We don't have fixed development cycles so that the stable version is released just when it's ready. The code of the stable version is located in the [hotfix-stable](https://github.com/FeynCalc/feyncalc/tree/hotfix-stable) branch of our main repository. Since FeynCalc 9, all the bugs that are discovered in the latest stable version will be fixed in that branch. When you install FeynCalc using the automatic installer (see [Automatic installation](#st_automatic_installation)) you will automatically receive all the current fixes. Note that the stable branch will not contain any new features until the next stable release.
 
 <a name="st_automatic_installation"/>
 ### Automatic installation
@@ -47,6 +47,8 @@ and download the most recent *Release_X_X_X_X.zip* file (currently it is [Releas
   ```
   SetOptions[$FrontEnd, MessageOptions -> {"InsufficientVersionWarning" -> False}]
   ```
+* Warning! The zip file on the releases page doesn't include bug fixes for bugs that were discovered after the release. It is therefore highly recommended to use the automatic installer to ensure that you benefit from the latest patches. Of course, if you know how to use git, you can also checkout the [hotfix-stable](https://github.com/FeynCalc/feyncalc/tree/hotfix-stable) branch of the repository yourself. The instruction for doing this is almost the same 
+as in [Manual installation with Git on Linux](#dev_manual_installation_with_git_on_linux).
 
 <a name="development_version"/>
 ## Development version
