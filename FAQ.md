@@ -19,6 +19,7 @@
 (#spinors)
 * [In FeynCalc the Lorentz indices of the epsilon tensor are sometimes replaced by 4-momenta. What does 
 this mean?](#eps)
+* [How are the loop integrals in FeynCalc normalized?](#loopnorm)
 
 
 ***
@@ -183,3 +184,48 @@ fermion) and if the momentum is negative it is v (outgoing antifermion).
 <a name="eps"/>
 ### In FeynCalc the Lorentz indices of the epsilon tensor are sometimes replaced by 4-momenta. What does this mean?
 It is just a convention (also used e.g. in FORM) to denote contractions between 4-vectors and the epsilon tensor. So, `LC[mu, nu, rho][p]` is the same as `Contract[LC[mu, nu, rho, si] FV[p, si]]`. There is also a technical reason for using this notation. Writing conctractions without explicitly introducing dummy indices avoids the necessity to canonicalize the indices, e.g. to ensure that say `LC[mu, nu, rho, si] FV[p, si] - LC[mu, nu, rho, tau] FV[p, tau]` is indeed zero.
+
+<a name="loopnorm"/>
+### How are the loop integrals in FeynCalc normalized?
+FeynCalc contains two objects that represent loop integrals: `FAD` and  `PaVe`.
+`FAD` is the denominator of a general loop integral and doesn't imply any
+normalization factors. E.g.
+
+ * `FAD[{p,m}]` stands for `\Int d^D p 1/[p^2-m^2]`
+ * `FAD[{q1-p,m},{q2,m},{q1-q2}]` stands for
+`\Int d^D q1 d^D q2  1/([(q1-p)^2-m^2] [q2^2-m^2] [(q1-q2)^2])`
+ * `(FVD[l,mu] z^2 + FVD[p,mu]SPD[p,l])FAD[{l,m1},{l-p,m2}]` stands for
+`\Int d^D l (l^mu z^2 + p^mu p.l)/[p^2-m^2]`
+
+`PaVe` stands (depending on its arguments) for a Passarino-Veltman coefficient or scalar
+function. In FeynCalc they are normalized differently as compared to the literature,
+such that
+
+`PaVe[0, {}, {m}]` (1-point scalar function) stands for `1/(I Pi^2) \Int d^D 1/[l^2-m^2]`
+
+the same normalization holds also for all the other PaVe functions. This normalization
+is used also e.g. in the OneLoop package.
+
+To sum it up, if we denote `\Int d^D p/(2Pi)^4 1/[p^2-m^2]` (1-loop tadpole integral with the standard
+normalization) as `I0` and `(16 Pi^2) I0/I` (1-point PaVe scalar function with the standard
+normalization) as `A0`, then we have
+
+* `FAD[{p,m}]` = `(2Pi)^D I0` = `I Pi^2 (2 Pi)^(D-4) A0` = `I Pi^2 PaVe[0, {}, {m}]`
+
+This is consistent with the well known relation
+
+* `I0 = I/(16 Pi^2) A0`
+
+Note, than when you convert FAD-type loop integrals to PaVe, FeynCalc automatically introduces the prefactor 1/(I Pi^2), to account for the fact that
+
+* `PaVe[0, {}, {m}] -> 1/(I Pi^2) FAD[{p,m}]`
+
+If the prefactor `1/(2Pi)^D`  in front of each 1-loop integral from `FAD` or `PaVe` is taken to be implicit (i.e. it understood but not written down explicitly), then one can conveniently work with the following replacements
+
+* `FAD[{p,m}]` -> `I0`
+* `FAD[{p,m}]` -> `I/(16 Pi^2) A0`
+* `PaVe[0, {}, {m}]` -> `1/(I Pi^2) I0`
+* `PaVe[0, {}, {m}]` -> `1/(2 Pi)^4 A0`
+
+For practical purposes, this approach is indeed the most covneinent one. If you are generating your
+amplitudes with FeynArts, you need to use the option `Prefactor` of `CreateFeynAmp` to prevent FeynArts from adding explicit `1/(2Pi)^D` prefactors. For example, `CreateFeynAmp[myDiagrams, PreFactor -> -1]` will generate you the amplitude (I*M) without those prefactors.
