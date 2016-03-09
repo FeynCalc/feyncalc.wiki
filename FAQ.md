@@ -20,6 +20,7 @@
 * [In FeynCalc the Lorentz indices of the epsilon tensor are sometimes replaced by 4-momenta. What does 
 this mean?](#eps)
 * [How are the loop integrals in FeynCalc normalized?](#loopnorm)
+* [How can I define a complex four vector?](#compvec)
 
 
 ***
@@ -229,3 +230,11 @@ If the prefactor `1/(2Pi)^D`  in front of each 1-loop integral from `FAD` or `Pa
 
 For practical purposes, this approach is indeed the most covneinent one. If you are generating your
 amplitudes with FeynArts, you need to use the option `Prefactor` of `CreateFeynAmp` to prevent FeynArts from adding explicit `1/(2Pi)^D` prefactors. For example, `CreateFeynAmp[myDiagrams, PreFactor -> -1]` will generate you the amplitude (I*M) without those prefactors.
+
+<a name="compvec"/>
+### How can I define a complex four vector?
+The simplest way is to write something like `FV[{a,I},mu]`. The presence of an explicit `I` will make this vector change under `ComplexConjugate`, such that 
+```
+ComplexConjugate[FV[{a,I},mu]]//FCE
+```
+will give you `FV[{a,-I},mu]`.
