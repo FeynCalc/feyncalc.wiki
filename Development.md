@@ -74,7 +74,7 @@ Still, if you think that the feature that you want to implement could be useful 
 
 # Add-ons
 
-The upcoming FeynCalc 9.0 (which is still in development, but is stable enough to be used already now) features a new add-on system. The purpose of add-ons is to extend FeynCalc with new features without the need to modify FeynCalc itself.
+Starting with the version 9.0, FeynCalc features a new add-on system. The purpose of add-ons is to extend FeynCalc with new features without the need to modify FeynCalc itself.
 
 The add-ons are placed in the directory `AddOns` inside 
 `$FeynCalcDirectory`. They are loaded in the same fashion
