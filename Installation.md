@@ -36,8 +36,12 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
 <a name="st_manual_installation"/>
 ### Manual installation
 
+* Manual installation is meant only for very special purposes. As an ordinary user, you should always go with the automatic installation.
+* Warning! The zip file on the releases page doesn't include bug fixes for bugs that were discovered after the release. It is therefore highly recommended to use the automatic installer to ensure that you benefit from the latest patches. Of course, if you know how to use git, you can also checkout the [hotfix-stable](https://github.com/FeynCalc/feyncalc/tree/hotfix-stable) branch of the repository yourself. The instruction for doing this is almost the same 
+as in [Manual installation with Git on Linux](#dev_manual_installation_with_git_on_linux).
+
 * Go to the [release](https://github.com/FeynCalc/feyncalc/releases) section
-and download the most recent *Release_X_X_X_X.zip* file (currently it is [Release_9_0_0_0.zip](https://github.com/FeynCalc/feyncalc/archive/Release-9_0_0_0.zip) ).
+and download the most recent *Release_X_X_X_X.zip* file.
 
 
 * Copy the *FeynCalc* directory from *feyncalc-Release-x_x_x_x* in the zip file to the *Applications* directory inside ```$UserBaseDirectory```  (evaluate ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` in Mathematica).
@@ -47,13 +51,12 @@ and download the most recent *Release_X_X_X_X.zip* file (currently it is [Releas
   ```
   SetOptions[$FrontEnd, MessageOptions -> {"InsufficientVersionWarning" -> False}]
   ```
-* Warning! The zip file on the releases page doesn't include bug fixes for bugs that were discovered after the release. It is therefore highly recommended to use the automatic installer to ensure that you benefit from the latest patches. Of course, if you know how to use git, you can also checkout the [hotfix-stable](https://github.com/FeynCalc/feyncalc/tree/hotfix-stable) branch of the repository yourself. The instruction for doing this is almost the same 
-as in [Manual installation with Git on Linux](#dev_manual_installation_with_git_on_linux).
+
 
 <a name="development_version"/>
 ## Development version
 
-Development version is the content of the master branch in the [Git repository](https://github.com/FeynCalc/feyncalc) of FeynCalc. It contains all the fixes and new features that were implemented since the last stable release. In the development process we use a growing number of [unit tests](https://github.com/FeynCalc/feyncalc/tree/master/FeynCalc/fctests) to ensure that the changes in the code do not break existing behavior or introduce new bugs. **However, despite thorough testing the development version may still contain bugs and incomplete or untested features.**
+Development version is the content of the master branch in the [Git repository](https://github.com/FeynCalc/feyncalc) of FeynCalc. It contains all the fixes and new features that were implemented since the last stable release. In the development process we use a growing number of [unit tests](https://github.com/FeynCalc/feyncalc/tree/master/Tests) to ensure that the changes in the code do not break existing behavior or introduce new bugs. **However, despite thorough testing the development version may still contain bugs and incomplete or untested features.**
 
 **You can greatly help FeynCalc developers by testing the development version and reporting issues with it!**
 
@@ -79,7 +82,7 @@ Development version is the content of the master branch in the [Git repository](
 
 <a name="dev_manual_installation"/>
 ### Manual installation
-
+* Manual installation is meant only for very special purposes. As an ordinary user, you should always go with the automatic installation.
 * Download [this](https://github.com/FeynCalc/feyncalc/archive/master.zip) zip file.
 
 * Copy the *FeynCalc* directory from *feyncalc-master* in the zip file to the *Applications* directory inside ```$UserBaseDirectory```  (evaluate ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` in Mathematica).
@@ -116,13 +119,14 @@ The following way of installing FeynCalc on Linux is the most useful one if you 
     cd ~/.Mathematica/Applications/FeynCalc
     git pull origin master
     ```
+
 <a name="loading_feyncalc"/>
 ## Loading FeynCalc
 * To load FeynCalc 9 or newer run
 
-    ```<<FeynCalc` ```
-
-* If you want to use FeynCalc with FeynArts, you need to [patch FeynArts](https://github.com/FeynCalc/feyncalc/wiki/FeynArts) first.
+    ```
+    <<FeynCalc`
+    ```
 
 <a name="old_versions"/>
 ## Old versions
