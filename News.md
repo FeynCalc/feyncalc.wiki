@@ -1,4 +1,7 @@
 # Project news
+### August 22, 2016
+
+* FeynCalc 9.1 released
 
 ### November 10, 2014
 
