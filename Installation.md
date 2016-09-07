@@ -36,22 +36,25 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
 <a name="st_manual_installation"/>
 ### Manual installation
 
-* Manual installation is meant only for very special purposes. As an ordinary user, you should always go with the automatic installation.
-* Warning! The zip file on the releases page doesn't include bug fixes for bugs that were discovered after the release. It is therefore highly recommended to use the automatic installer to ensure that you benefit from the latest patches. Of course, if you know how to use git, you can also checkout the [hotfix-stable](https://github.com/FeynCalc/feyncalc/tree/hotfix-stable) branch of the repository yourself. The instruction for doing this is almost the same 
-as in [Manual installation with Git on Linux](#dev_manual_installation_with_git_on_linux).
+* Sometimes firewalls or other network issues prevent automatic installer from running properly. In this case it is still possible to install FeynCalc offline, i.e. using files downloaded by hand and without internet access.
+* To do so, you need to download the following 3 files:
 
-* Go to the [release](https://github.com/FeynCalc/feyncalc/releases) section
-and download the most recent *Release_X_X_X_X.zip* file.
+  * https://github.com/FeynCalc/feyncalc/archive/hotfix-stable.zip
+  * https://github.com/FeynCalc/feynarts-mirror/archive/master.zip
+  * https://github.com/FeynCalc/feyncalc/raw/master/install.m
 
+* Put these files to the same folder. In the following I assume that it is `"/home/vs/Downloads"` which will be of course different on your system. Then open Mathematica and run
 
-* Copy the *FeynCalc* directory from *feyncalc-Release-x_x_x_x* in the zip file to the *Applications* directory inside ```$UserBaseDirectory```  (evaluate ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` in Mathematica).
-* Inside *FeynCalc* directory, rename the *DocOutput* directory to *Documentation*
-* To use the documentation with Mathematica 8 and 9, you need to disable the warning that appears when you open notebooks that were created with a newer version of Mathematica. This can be done with
+    ```
+    (*Change myPath accordingly! *)
+    myPath = "/home/vs/Downloads";
+    $PathToFCArc = FileNameJoin[{myPath,"feyncalc-hotfix-stable.zip"}];
+    $PathToFAArc = FileNameJoin[{myPath,"feynarts-mirror-master.zip"}];
+    Get[FileNameJoin[{myPath,"install.m"}]]
+    InstallFeynCalc[]
+    ```
 
-  ```
-  SetOptions[$FrontEnd, MessageOptions -> {"InsufficientVersionWarning" -> False}]
-  ```
-
+* This should install FeynCalc and patched FeynArts on your system even when no internet connection is available.
 
 <a name="development_version"/>
 ## Development version
