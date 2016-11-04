@@ -147,20 +147,22 @@ and you will immediately see the difference.
 
 <a name="fasigns"/>
 ### What are the sign conventions used in FeynArts?
-The ```CreateFeynAmp``` function of FeynArts generates ```-I*M``` multiplied by the value of ```PreFactor```, which is set to ```-I*(2Pi)^(-4 LoopNumber)``` by default. Hence, for a tree level diagram you will get ```-M``` as an output. To get ```I*M``` you need to change the value of ```PreFactor``` to ```-1```, i.e. use
+The `CreateFeynAmp` function of FeynArts generates `I*M` multiplied by the value of `PreFactor`, which is set to `-I*(2Pi)^(-4 LoopNumber)` by default. Hence, for a tree level diagram you will get `M` as an output. To get `I*M` you need to change the value of PreFactor to `1`, i.e. use
 
-```CreateFeynAmp[diags, PreFactor -> -1]```
+```
+    CreateFeynAmp[diags, PreFactor -> 1]
+```
 
-As far as the signs in the vertices are concerned, FeynArts uses following
-conventions (here we have ```e=|e|>0``` and ```g=|g|>0```)
-* electron-electron-photon vertex is proportional to ```i e```
-* quark-quark-photon vertex is proportional to ```-i Q e```, where ```Q``` is 
-the electric charge of the quark, i.e. ```2/3``` for the up-type quarks and ```-1/3``` for
-the down type quarks
-* quark-quark-gluon vertex is proportional to ```-i g```
+The signs in the vertices depend on the model used. The `SM` model is based on the conventions used in arXiv:0709.1075. This means that 
 
-The same vertex conventions are used e.g. in _Pokorski's Gauge Field Theories_. However,
-the conventions in _Peskin and Schroeder_ are different!
+* The 2 Leptons-Gauge Boson vertex (e.g. 2 electrons-photon) is proportional to i e g^mu
+
+* The 2 Quarks-Gauge Boson vertex is defined is proportional to - i Q g  g^mu, where for charged bosons (photon, Z, W)
+Q is the electric charge of the quark, i.e. 2/3 for the up-type quarks and -1/3 for the down type quarks and for the 
+gluon Q is just 1. So the 2 Quarks - Gluon vertex goes like - i g.
+
+The same conventions are used in Bohm, Denner, Joos, "Gauge Theories of the Strong and Electroweak Interaction" and in Pokorski, "Gauge Field Theories". Keep in mind that the conventions in Peskin and Schroeder are different! There 
+the 2 electrons-photon is proportional to - i e g^mu, the 2 quarks-gluon vertex to  i g g^mu, 2 quarks-photon vertex to i Q g  g^mu.
 
 <a name="dtrace"/>
 ### Why DiracTrace doesn't evaluate my expression?
