@@ -21,6 +21,7 @@
 this mean?](#eps)
 * [How are the loop integrals in FeynCalc normalized?](#loopnorm)
 * [How can I define a complex four vector?](#compvec)
+* [The result of a loop calculation with FeynCalc 9.1 or above is different from the result that I get with an older version. Is it a bug?](#limitto4)
 
 
 ***
@@ -240,3 +241,29 @@ The simplest way is to write something like `FV[{a,I},mu]`. The presence of an e
 ComplexConjugate[FV[{a,I},mu]]//FCE
 ```
 will give you `FV[{a,-I},mu]`.
+
+<a name="limitto4"/>
+### The result of a loop calculation with FeynCalc 9.1 or above is different from the result that I get withan older version. Is it a bug?
+
+Not necessarily. If somewhere in your code you naively take the `D` to the `4` limit with
+
+```
+myexp /. D -> 4
+```
+then most likely it is not a bug. As you should know, in dimensional regularization divergent 1-loop integrals can be parametrized as
+```
+c0/Epsilon + c1
+```
+where `c1` is the finite part. When such an integral is multiplied by a rational function of `D`, with `D= 4 - 2 Epsilon`, the `D`-dependent prefactor modifies the finite part, as `Epsilon/Epsilon = 1`. This is why should never naively set `D = 4` in your expression, as long as it contains `D`-dependent prefactors. 
+
+But it worked with older FeynCalc versions! 
+Older FeyncalcVersions had the option `$LimitTo4` set to `True`. This allowed `OneLoop` and `PaVeReduce` to simplify objects like `f(D) * LoopIntegral` by exploiting the fact that UV-divergent parts of 1-loop scalar integrals are well known. However, this trick works only for integrals that are only UV-divergent. As soon as IR-divergences appear, this procedure will return inconsistent results. In the early 90s, when FeynCalc appeared, it was common to regularize IR-divergences with fictitious masses, such that `$LimitTo4` was often useful. Since most users seem not to be aware of this subtlety, the option `$LimitTo4` was reworked in FeynCalc 9.1 Now `$LimitTo4` uses the trick only for A0 and B0 coefficient functions, that are only UV-divergent. `C0` and `D0` functions (that can be IR-divergent ) are taken care of only when `$LimitTo4IRUnsafe` is set to `True`. By default, both options are now set to `False`. This ensures that the results returned by FeynCalc are always correct. If needed, `$LimitTo4` can be activated by the user. This is also safe, apart from the case when one uses `$KeepLogDivergentScalelessIntegrals`  to disinguish between UV and IR divergences. Finally `$LimitTo4IRUnsafe`, should be set to `True` only when you explictly take care to regularize all of the IR divergences in your loop integrals by hand, so that they do not manifest themselves at `1/Epsilon` poles.
+
+So if you want newer FeynCalc versions to reproduce your old results, you can use
+
+```
+$LimitTo4 = True;
+$LimitTo4IRUnsafe = True;
+```
+
+Just make sure that you understand what you are doing. My recommendation is, however, to leave both options disabled. If you need analytic results for your 1-loop integrals, it is better to use [FeynHelpers](https://github.com/FeynCalc/feynhelpers).
