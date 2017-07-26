@@ -2,8 +2,7 @@
 * [FeynCalc is open-source but it requires Mathematica which is proprietary. Why?](#why_mathematica)
 * [Since FeynCalc is open-source, why can't you just port it to work with Maxima, Axiom, sympy etc.?](#why_not_sth_else)
 * [Why should I use FeynCalc when there are other tools that can compute Feynman diagrams faster and easier?](#why_feyncalc)
-* [Why would one use "slow" Mathematica for algebraic manipulations when you can take FORM?]
-(#why_not_form)
+* [Why would one use "slow" Mathematica for algebraic manipulations when you can take FORM?](#why_not_form)
 * [What is the relation between FeynCalc and FormCalc?](#fcfc)
 * [Is FeynCalc used in professional research?](#cit)
 * [Does FeynCalc support working in other spacetime dimensions than 4?](#other_dims)
@@ -14,9 +13,8 @@
 * [What are the sign conventions used in FeynArts?](#fasigns)
 * [Why DiracTrace doesn't evaluate my expression?](#dtrace)
 * [Can I use FeynCalc's tensors together with Mathematica's tensors (e.g. `KroneckerDelta`, `LeviCivitaTensor`)  and tensor functions (e.g. `TensorContract`, `TensorTranspose`, `TensorProduct`)?](#mtensors)
-* [Why there is no Kronecker delta in FeynCalc?] (#kronecker)
-* [FeynCalc denotes all spinors with a phi letter. How do I distinguish between u, ubar, v and vbar?]
-(#spinors)
+* [Why there is no Kronecker delta in FeynCalc?](#kronecker)
+* [FeynCalc denotes all spinors with a phi letter. How do I distinguish between u, ubar, v and vbar?](#spinors)
 * [In FeynCalc the Lorentz indices of the epsilon tensor are sometimes replaced by 4-momenta. What does 
 this mean?](#eps)
 * [How are the loop integrals in FeynCalc normalized?](#loopnorm)
@@ -24,17 +22,16 @@ this mean?](#eps)
 * [The result of a loop calculation with FeynCalc 9.1 or above is different from the result that I get with an older version. Is it a bug?](#limitto4)
 
 
-***
+----
 
 
-<a name="why_mathematica"/>
-### FeynCalc is open-source but it requires Mathematica which is proprietary. Why?
+
+### FeynCalc is open-source but it requires Mathematica which is proprietary. Why? <a name="why_mathematica"/>
 
 Even though Mathematica is proprietary, we consider it to be an exceptionally good tool for symbolic manipulations in terms of performance, functionality and documentation. Furthermore, as far as QFT computations are concerned, there are plenty of tools like FORM, GiNaC, GoSam, sympy etc. that are open-source and don't rely on proprietary software. Therefore, no one is forced to use FeynCalc
 and Mathematica if he or she doesn't want to. 
 
-<a name="why_not_sth_else"/>
-### Since FeynCalc is open-source, why can't you just port it to work with Maxima, Axiom, sympy etc.?
+### Since FeynCalc is open-source, why can't you just port it to work with Maxima, Axiom, sympy etc.? <a name="why_not_sth_else"/>
 
 The source code of FeynCalc strongly relies on the rule based programming paradigm that is common
 in Mathematica. Porting this amount of internal logic to a different system would require a lot of
@@ -42,8 +39,8 @@ time and effort that can be better spent on improving FeynCalc and adding new fe
 FeynCalc is published und LGPLv3 there is nothing preventing a person with enough time, knowledge and
 motivation to port the source code to something he or she finds more appropriate than Mathematica.
 
-<a name="why_feyncalc"/>
-### Why should I use FeynCalc when there are other tools that can compute Feynman diagrams faster and easier?
+
+### Why should I use FeynCalc when there are other tools that can compute Feynman diagrams faster and easier? <a name="why_feyncalc"/>
 
 It is true that some tools provide much higher automation level than FeynCalc, such that  in some
 cases the user just has to specify which fields go in and out and then enter a couple of standard commands. 
@@ -57,13 +54,12 @@ for you. For example, you can decide if the SU(N) algebra should be done before 
 Last but not least, if you are familiar with Mathematica programming, it is quite easy to extend FeynCalc and 
 add features that are required for your computation but are not available in the official version.
 
-<a name="why_not_form"/>
-### Why would one use "slow" Mathematica for algebraic manipulations when you can take FORM?
+### Why would one use "slow" Mathematica for algebraic manipulations when you can take FORM? <a name="why_not_form"/>
 
 When it comes to algebraic manipulations that are common in QFT computations, FORM is indeed a valid  alternative to Mathematica, in particular in terms of performance. Unfortunately, FORM doesn't provide any convenient interface to interact with the user. While this is fine if you write code for a particular computation, a general framework would inevitably require some kind of wrapper that generates FORM code out of user's input and converts FORM output to the something more readable. While similar approaches have been successfully employed by different developers, we believe that choosing Mathematica over FORM doesn't  automatically make FeynCalc slower than similar software tools. If the performance of FeynCalc is really an issue for you, you still can use FeynCalcFormLink to let FORM evaluate parts of your code and return the result back to FeynCalc.
 
-<a name="fcfc"/>
-### What is the relation between FeynCalc and FormCalc?
+
+### What is the relation between FeynCalc and FormCalc? <a name="fcfc"/>
 
 [FormCalc](http://www.feynarts.de/formcalc/) is a Mathematica package for calculating Feynman diagrams developed by Thomas Hahn ([hep-ph/9807565](http://arxiv.org/abs/hep-ph/9807565)). For performance reasons, most of the computations are done using [FORM](http://www.nikhef.nl/~form/). However, the input and output are handled by Mathematica, so that the
 user doesn't really need to know FORM in order to use FormCalc. A nice feature of FormCalc is the seamless integration with FeynArts, i.e. FormCalc can evaluate FeynArts diagrams out of the box. This is not surprising since both packages are mainly developed by the same person. 
@@ -71,18 +67,15 @@ user doesn't really need to know FORM in order to use FormCalc. A nice feature o
 Despite the similarity in the names and the fact that both tools are used for doing similar things, FeynCalc and FormCalc are not related to each other in
 any way. Both are independent projects developed by different people.
 
-<a name="cit"/>
-### Is FeynCalc used in professional research?
+### Is FeynCalc used in professional research? <a name="cit"/>
 Yes! See the citations list of the original FeynCalc paper on [INSPIRE](http://inspirehep.net/record/28757/citations?ln=en).
 
-<a name="other_dims"/>
-### Does FeynCalc support working in other spacetime dimensions than 4?
+### Does FeynCalc support working in other spacetime dimensions than 4? <a name="other_dims"/>
 
 FeynCalc can handle objects in 4 and D dimensions, where D is understood in the sense of dimensional regularization. Explicitly, the user can enter objects (e.g. momenta, metric tensors, Dirac matrices) that live
 in 4, D and D-4 dimensions, where D can be any symbol like D, d, dim etc. Specifying dimension in a different way (e.g. by writing 2, 3, 10, D-5, D+1, 2 Epsilon etc.) is not supported. If quantities in different dimensions are contracted with each other, the contraction is always resolved according to the rules of the Breitenlohner-Maison-'t Hooft-Veltman (BMHV) scheme. For example, contracting a D-dimensional vector with the D-4 dimensional metric tensor will return a D-4 dimensional vector, while contracting a 4 dimensional Dirac matrix with a D-4 dimensional Dirac matrix will give zero.
 
-<a name="fci_fce"/>
-### What do "FeynCalcExternal", "FCI", "FeynCalcExternal" and "FCE" mean?
+### What do "FeynCalcExternal", "FCI", "FeynCalcExternal" and "FCE" mean? <a name="fci_fce"/>
 
 "FeynCalcInternal" or "FCI" is the name of the notation that FeynCalc uses to encode different physical entities as Mathematica  functions. This notation is very useful for _programming_ FeynCalc, but can be
 rather inconvenient and verbose when used by the user for _working_ with FeynCalc. To address this issue FeynCalc also supports a different notation, called "FeynCalcExternal" or "FCE" which is much shorter and easier to use than "FCI". For example, a D-dimensional momentum vector in the FCI notation reads  ```Pair[LorentzIndex[mu, D], Momentum[p, D]]``` while in the FCE notation it is just ```FVD[p,mu]```. FeynCalc provides the functions ```FeynCalcInternal``` or ```FCI```  and ```FeynCalcExternal``` or ```FCE``` to convert between the two notations. The user input can use any of the two notations or even mix them.
@@ -106,18 +99,17 @@ user input to the FCI notation. Some commonly used FCE functions are
 To get the complete list of the FCE functions evaluate ```$FCS```.
 
 
-<a name="list_of_objects"/>
-### How can I get a complete list of FeynCalc objects?
+### How can I get a complete list of FeynCalc objects? <a name="list_of_objects"/>
 
 A complete list of FeynCalc objects is stored in the variable ```$FeynCalcStuff```. Not all functions are documented yet. Some are either very special ones (e.g. for tools for 2-loop QCD diagrams originating in twist-2 OPE) or still experimental. 
 
-<a name="auto_amps"/>
-### How can I automatically generate amplitudes for my Feynman diagrams to evaluate them with FeynCalc?
+
+### How can I automatically generate amplitudes for my Feynman diagrams to evaluate them with FeynCalc? <a name="auto_amps"/>
 
 The simplest way is to use FeynArts and convert its output to Feyncalc. See [here](https://github.com/FeynCalc/feyncalc/wiki/FeynArts) for more information on making FeynArts work with FeynCalc.
 
-<a name="faverbose"/>
-### FeynArts' functions CreateTopologies, InsertFields or Paint generate a lot of text output that makes my notebook difficult to read. How can I avoid this?
+
+### FeynArts' functions CreateTopologies, InsertFields or Paint generate a lot of text output that makes my notebook difficult to read. How can I avoid this? <a name="faverbose"/>
 
 First of all, make sure that you put a semicolon after each FeynArts function, e.g.
 
@@ -146,8 +138,7 @@ with
 
 and you will immediately see the difference.
 
-<a name="fasigns"/>
-### What are the sign conventions used in FeynArts?
+### What are the sign conventions used in FeynArts? <a name="fasigns"/>
 The `CreateFeynAmp` function of FeynArts generates `I*M` multiplied by the value of `PreFactor`, which is set to `-I*(2Pi)^(-4 LoopNumber)` by default. Hence, for a tree level diagram you will get `M` as an output. To get `I*M` you need to change the value of PreFactor to `1`, i.e. use
 
 ```
@@ -165,32 +156,30 @@ gluon Q is just 1. So the 2 Quarks - Gluon vertex goes like - i g.
 The same conventions are used in Bohm, Denner, Joos, "Gauge Theories of the Strong and Electroweak Interaction" and in Pokorski, "Gauge Field Theories". Keep in mind that the conventions in Peskin and Schroeder are different! There 
 the 2 electrons-photon is proportional to - i e g^mu, the 2 quarks-gluon vertex to  i g g^mu, 2 quarks-photon vertex to i Q g  g^mu.
 
-<a name="dtrace"/>
-### Why DiracTrace doesn't evaluate my expression?
+### Why DiracTrace doesn't evaluate my expression? <a name="dtrace"/>
 By default `DiracTrace` isn't immediately applied. This is because in practical computations one often doesn't evaluate the trace right away, either because one wants to work with the expression inside the trace first or because it is desirable to have the final result with an unevaluated trace. An immediate evaluation of DiracTrace can be invoked by setting the option `DiracTraceEvaluate` to `True` or by replacing `DiracTrace` with `TR`. For example, `DiracTrace[GA[mu, nu]]` remains unevaluated but `DiracTrace[GA[mu, nu],DiracTraceEvaluate -> True]` or `TR[GA[mu, nu]]` are evaluated immediately.
 
-<a name="mtensors"/>
-### Can I use FeynCalc's tensors together with Mathematica's tensors (e.g. `KroneckerDelta`, `LeviCivitaTensor`)  and tensor functions (e.g. `TensorContract`, `TensorTranspose`, `TensorProduct`)?
+
+### Can I use FeynCalc's tensors together with Mathematica's tensors (e.g. `KroneckerDelta`, `LeviCivitaTensor`)  and tensor functions (e.g. `TensorContract`, `TensorTranspose`, `TensorProduct`)? <a name="mtensors"/>
 No, you cannot mix those objects. FeynCalc's tensor functions like `Contract` can work properly only with tensors that are defined in FeynCalc (i.e. `FV`, `MTD`, `TensorFunction`). The same goes for Mathematica's `TensorContract` applied to FeynCalc`s tensors. Trying to combine tensors from Mathematica and FeynCalc will either not evaluate at all or produce wrong results.
 
-<a name="kronecker"/>
-### Why there is no Kronecker delta in FeynCalc?
+
+### Why there is no Kronecker delta in FeynCalc? <a name="kronecker"/>
 FeynCalc doesn't really distinguish between upper and lower Lorentz indices. This is perfectly fine as long as you're working with manifestly Lorentz covariant expressions where Einstein summation convention is understood (which is normally the case in relativistic, manifestly Lorentz covariant QFTs like QED, QCD etc.). Hence, instead of Kronecker's delta you would use the metric tensor `MT[mu,nu]` (in 4-dimensions) or `MTD[mu,nu]` (in D-dimensions). This is not surprising since the Minkowskian Kronecker delta is just the metric tensor with one index up and the other down. If one of those indices is a dummy index, you can always pull it upstairs or downstairs, thus converting your Kronecker delta into metric tensor with both indices up or down.
 
-<a name="spinors"/>
-### FeynCalc denotes all spinors with a phi letter. How do I distinguish between u, ubar, v and vbar?
+### FeynCalc denotes all spinors with a phi letter. How do I distinguish between u, ubar, v and vbar? <a name="spinors"/>
 FeynCalc (and FeynArts) figure out the type of the spinor depending on its
 position in the chain and the sign of its momentum. The first spinor in the chain
 with positive momentum is ubar (outgoing fermion) and if the momentum is negative it is vbar 
 (ingoing antifermion). Likewise, the last spinor in the chain with positive momentum is u (ingoing
 fermion) and if the momentum is negative it is v (outgoing antifermion).
 
-<a name="eps"/>
-### In FeynCalc the Lorentz indices of the epsilon tensor are sometimes replaced by 4-momenta. What does this mean?
+
+### In FeynCalc the Lorentz indices of the epsilon tensor are sometimes replaced by 4-momenta. What does this mean? <a name="eps"/>
 It is just a convention (also used e.g. in FORM) to denote contractions between 4-vectors and the epsilon tensor. So, `LC[mu, nu, rho][p]` is the same as `Contract[LC[mu, nu, rho, si] FV[p, si]]`. There is also a technical reason for using this notation. Writing conctractions without explicitly introducing dummy indices avoids the necessity to canonicalize the indices, e.g. to ensure that say `LC[mu, nu, rho, si] FV[p, si] - LC[mu, nu, rho, tau] FV[p, tau]` is indeed zero.
 
-<a name="loopnorm"/>
-### How are the loop integrals in FeynCalc normalized?
+
+### How are the loop integrals in FeynCalc normalized? <a name="loopnorm"/>
 FeynCalc contains two objects that represent loop integrals: `FAD` and  `PaVe`.
 `FAD` is the denominator of a general loop integral and doesn't imply any
 normalization factors. E.g.
@@ -234,16 +223,16 @@ If the prefactor `1/(2Pi)^D`  in front of each 1-loop integral from `FAD` or `Pa
 For practical purposes, this approach is indeed the most covneinent one. If you are generating your
 amplitudes with FeynArts, you need to use the option `Prefactor` of `CreateFeynAmp` to prevent FeynArts from adding explicit `1/(2Pi)^D` prefactors. For example, `CreateFeynAmp[myDiagrams, PreFactor -> -1]` will generate you the amplitude (I*M) without those prefactors.
 
-<a name="compvec"/>
-### How can I define a complex four vector?
+
+### How can I define a complex four vector? <a name="compvec"/>
 The simplest way is to write something like `FV[{a,I},mu]`. The presence of an explicit `I` will make this vector change under `ComplexConjugate`, such that 
 ```
 ComplexConjugate[FV[{a,I},mu]]//FCE
 ```
 will give you `FV[{a,-I},mu]`.
 
-<a name="limitto4"/>
-### The result of a loop calculation with FeynCalc 9.1 or above is different from the result that I get withan older version. Is it a bug?
+
+### The result of a loop calculation with FeynCalc 9.1 or above is different from the result that I get withan older version. Is it a bug? <a name="limitto4"/>
 
 Not necessarily. If somewhere in your code you naively take the `D` to the `4` limit with
 
