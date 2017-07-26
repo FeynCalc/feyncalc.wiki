@@ -11,13 +11,11 @@
 
 ***
 
-<a name="stable_version"/>
-## Stable version
+## Stable version <a name="stable_version"/>
 
 Stable version is the latest official release of FeynCalc. We don't have fixed development cycles so that the stable version is released just when it's ready. The code of the stable version is located in the [hotfix-stable](https://github.com/FeynCalc/feyncalc/tree/hotfix-stable) branch of our main repository. Since FeynCalc 9, all the bugs that are discovered in the latest stable version will be fixed in that branch. When you install FeynCalc using the automatic installer (see [Automatic installation](#st_automatic_installation)) you will automatically receive all the current fixes. Note that the stable branch will not contain any new features until the next stable release.
 
-<a name="st_automatic_installation"/>
-### Automatic installation
+### Automatic installation <a name="st_automatic_installation"/>
 
 * Run the following instruction in a Kernel or Notebook session of Mathematica
 
@@ -33,8 +31,7 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
     InstallFeynCalc[]
     ```
 
-<a name="st_manual_installation"/>
-### Manual installation
+### Manual installation <a name="st_manual_installation"/>
 
 * Sometimes firewalls or other network issues prevent automatic installer from running properly. In this case it is still possible to install FeynCalc offline, i.e. using files downloaded by hand and without internet access.
 * To do so, you need to download the following 3 files:
@@ -56,16 +53,14 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
 
 * This should install FeynCalc and patched FeynArts on your system even when no internet connection is available.
 
-<a name="development_version"/>
-## Development version
+## Development version <a name="development_version"/>
 
 Development version is the content of the master branch in the [Git repository](https://github.com/FeynCalc/feyncalc) of FeynCalc. It contains all the fixes and new features that were implemented since the last stable release. In the development process we use a growing number of [unit tests](https://github.com/FeynCalc/feyncalc/tree/master/Tests) to ensure that the changes in the code do not break existing behavior or introduce new bugs. **However, despite thorough testing the development version may still contain bugs and incomplete or untested features.**
 
 **You can greatly help FeynCalc developers by testing the development version and reporting issues with it!**
 
 
-<a name="dev_automatic_installation"/>
-### Automatic installation
+### Automatic installation <a name="dev_automatic_installation"/>
 
 * Run the following instruction in a Notebook session of Mathematica
 
@@ -83,8 +78,8 @@ Development version is the content of the master branch in the [Git repository](
     InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
     ```
 
-<a name="dev_manual_installation"/>
-### Manual installation
+
+### Manual installation <a name="dev_manual_installation"/>
 * Manual installation is meant only for very special purposes. As an ordinary user, you should always go with the automatic installation.
 * Download [this](https://github.com/FeynCalc/feyncalc/archive/master.zip) zip file.
 
@@ -96,8 +91,8 @@ Development version is the content of the master branch in the [Git repository](
   SetOptions[$FrontEnd, MessageOptions -> {"InsufficientVersionWarning" -> False}]
   ```
 
-<a name="dev_manual_installation_with_git_on_linux"/>
-### Manual installation with Git on Linux
+
+### Manual installation with Git on Linux <a name="dev_manual_installation_with_git_on_linux"/>
 
 The following way of installing FeynCalc on Linux is the most useful one if you are working on the source code or just want to try out every new feature from the repository.
 
@@ -123,15 +118,15 @@ The following way of installing FeynCalc on Linux is the most useful one if you 
     git pull origin master
     ```
 
-<a name="loading_feyncalc"/>
-## Loading FeynCalc
+
+## Loading FeynCalc <a name="loading_feyncalc"/>
 * To load FeynCalc 9 or newer run
 
     ```
     <<FeynCalc`
     ```
 
-<a name="old_versions"/>
-## Old versions
+
+## Old versions <a name="old_versions"/>
 
 * Old FeynCalc versions are avaialbe on the [Releases](https://github.com/FeynCalc/feyncalc/releases) page. Please note that the old versions most likely will not work with the recent releases of Mathematica. **We do not offer any support for the old versions.**
