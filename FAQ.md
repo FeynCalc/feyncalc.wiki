@@ -20,7 +20,7 @@ this mean?](#eps)
 * [How are the loop integrals in FeynCalc normalized?](#loopnorm)
 * [How can I define a complex four vector?](#compvec)
 * [The result of a loop calculation with FeynCalc 9.1 or above is different from the result that I get with an older version. Is it a bug?](#limitto4)
-
+* [I created a custom model for FeynArts using FeynRules. How  can I use it for calculations with FeynCalc?](#fafr)
 
 ----
 
@@ -256,3 +256,15 @@ $LimitTo4IRUnsafe = True;
 ```
 
 Just make sure that you understand what you are doing. My recommendation is, however, to leave both options disabled. If you need analytic results for your 1-loop integrals, it is better to use [FeynHelpers](https://github.com/FeynCalc/feynhelpers).
+
+
+### I created a custom model for FeynArts using FeynRules. How  can I use it for calculations with FeynCalc? <a name="fafr"/>
+
+You need to copy your model to `FileNameJoin[{$FeynArtsDirectory, "Models"}]` and evaluate (needed only once)
+
+```
+FAPatch[PatchModelsOnly -> True];
+```
+
+This will patch the new model to be compatible with FeynCalc, after which you can follow the standard procedure of
+generating amplitudes with patched FeynArts and converting them to FeynCalc using `FCFAConvert`. Notice that some models you create with FeynRules might not work with FeynCalc, if they contain objects that are not present in FeynCalc (e.g. Majorana spinors)
