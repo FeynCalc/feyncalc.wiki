@@ -40,7 +40,7 @@ Mathematica 10.x has the MUnit package officially included so that you can run M
   
 * Generate the list of test files with
 
-```
+```Mathematica
 
 testfiles = 
   ToFileName[{FCgithub}, #] & /@ (Map[
@@ -54,7 +54,7 @@ testfiles =
 
 * Run the tests using 
 
-```
+```Mathematica
 TestRun[#, Loggers -> {VerbosePrintLogger[], NotebookLogger[]}] & /@ testfiles
 ``` 
 
@@ -82,7 +82,7 @@ as regular FeynCalc objects and functions and live in the context ``FeynCalc`Nam
 
 A toy add-on [FVProjection](https://github.com/FeynCalc/feyncalc/tree/master/FeynCalc/AddOns/FVProjection) that represents a minimal working example is shipped together with FeynCalc. You can use its source code as a template for writing your own addons. The general structure of the main .m file (e.g. `MyAddon.m`) for an add-on looks like
 
-```
+```Mathematica
 
 Foo::usage=
 "Description of Foo";
@@ -125,7 +125,7 @@ Writing packages that depend on FeynCalc 8.x or older is a tricky business, beca
 
 Starting with FeynCalc 9.0, all those issues have been resolved so that one can easily write something like
 
-```
+```Mathematica
 BeginPackage["FeynHelpers`",{"FeynCalc`"}]
 
 MySP::usage=
