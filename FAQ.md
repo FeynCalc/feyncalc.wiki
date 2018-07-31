@@ -113,35 +113,43 @@ The simplest way is to use FeynArts and convert its output to Feyncalc. See [her
 
 First of all, make sure that you put a semicolon after each FeynArts function, e.g.
 
+```Mathematica
     tops = CreateTopologies[0, 2 -> 2];
     diags = InsertFields[tops, ...];
     Paint[diags];
+```
 
 Second, you can prevent FeynArts from printing info messages by setting 
 
+```Mathematica
     $FAVerbose=0;
+```
 
 Finally, as far as the graphical output via ```Paint``` is concerned, you can use the options ```Numbering``` and ```SheetHeader``` to control the amount of additional information when visualizing your diagrams. Last but not least, using the ```ColumnsXRows``` option can make the diagrams look bigger and thus more readable. Compare  the output of 
 
+```Mathematica
     tops = CreateTopologies[0, 2 -> 2]
     diags = InsertFields[tops, {F[2, {1}], -F[2, {1}]} -> {F[2, {1}], -F[2, {1}]}, 
     InsertionLevel -> {Classes}, Model -> "SM", ExcludeParticles -> {S[1], S[2], V[2]}]
     Paint[diags]
+```
 
 with
 
+```Mathematica
     $FAVerbose=0;
     tops = CreateTopologies[0, 2 -> 2];
     diags = InsertFields[ tops, {F[2, {1}], -F[2, {1}]} -> {F[2, {1}], -F[2, {1}]}, 
     InsertionLevel -> {Classes}, Model -> "SM", ExcludeParticles -> {S[1], S[2], V[2]}];
     Paint[diags, ColumnsXRows -> {2, 1}, Numbering -> None, SheetHeader -> False];
+```
 
 and you will immediately see the difference.
 
 ### What are the sign conventions used in FeynArts? <a name="fasigns"/>
 The `CreateFeynAmp` function of FeynArts generates `I*M` multiplied by the value of `PreFactor`, which is set to `-I*(2Pi)^(-4 LoopNumber)` by default. Hence, for a tree level diagram you will get `M` as an output. To get `I*M` you need to change the value of PreFactor to `1`, i.e. use
 
-```
+```Mathematica
     CreateFeynAmp[diags, PreFactor -> 1]
 ```
 
@@ -236,11 +244,11 @@ will give you `FV[{a,-I},mu]`.
 
 Not necessarily. If somewhere in your code you naively take the `D` to the `4` limit with
 
-```
+```Mathematica
 myexp /. D -> 4
 ```
 then most likely it is not a bug. As you should know, in dimensional regularization divergent 1-loop integrals can be parametrized as
-```
+```Mathematica
 c0/Epsilon + c1
 ```
 where `c1` is the finite part. When such an integral is multiplied by a rational function of `D`, with `D= 4 - 2 Epsilon`, the `D`-dependent prefactor modifies the finite part, as `Epsilon/Epsilon = 1`. This is why should never naively set `D = 4` in your expression, as long as it contains `D`-dependent prefactors. 
@@ -250,7 +258,7 @@ Older FeyncalcVersions had the option `$LimitTo4` set to `True`. This allowed `O
 
 So if you want newer FeynCalc versions to reproduce your old results, you can use
 
-```
+```Mathematica
 $LimitTo4 = True;
 $LimitTo4IRUnsafe = True;
 ```
@@ -262,7 +270,7 @@ Just make sure that you understand what you are doing. My recommendation is, how
 
 You need to copy your model to `FileNameJoin[{$FeynArtsDirectory, "Models"}]` and evaluate (needed only once)
 
-```
+```Mathematica
 FAPatch[PatchModelsOnly -> True];
 ```
 
