@@ -19,14 +19,14 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
 
 * Run the following instruction in a Kernel or Notebook session of Mathematica
 
-    ``` 
+    ```Mathematica 
     Import["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]
     InstallFeynCalc[]
     ```
 
   If the above code fails with `URLFetch::invhttp: SSL connect error` (e.g. on Mathematica 9 under OS X), try
 
-    ``` 
+    ```Mathematica
     ImportString[URLFetch["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
     InstallFeynCalc[]
     ```
@@ -42,7 +42,7 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
 
 * Put these files to the same folder. In the following I assume that it is `"/home/vs/Downloads"` which will be of course different on your system. Then open Mathematica and run
 
-    ```
+    ```Mathematica
     (*Change myPath accordingly! *)
     myPath = "/home/vs/Downloads";
     $PathToFCArc = FileNameJoin[{myPath,"feyncalc-hotfix-stable.zip"}];
@@ -64,7 +64,7 @@ Development version is the content of the master branch in the [Git repository](
 
 * Run the following instruction in a Notebook session of Mathematica
 
-    ``` 
+    ```Mathematica 
     Import["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]
     InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
     ```
@@ -73,7 +73,7 @@ Development version is the content of the master branch in the [Git repository](
 
   If the above code fails with `URLFetch::invhttp: SSL connect error` (e.g. on Mathematica 9 under OS X), try
 
-    ``` 
+    ```Mathematica 
     ImportString[URLFetch["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
     InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
     ```
@@ -87,7 +87,7 @@ Development version is the content of the master branch in the [Git repository](
 * Inside *FeynCalc* directory, rename the *DocOutput* directory to *Documentation*
 * To use the documentation with Mathematica 8 and 9, you need to disable the warning that appears when you open notebooks that were created with a newer version of Mathematica. This can be done with
 
-  ```
+  ```Mathematica
   SetOptions[$FrontEnd, MessageOptions -> {"InsufficientVersionWarning" -> False}]
   ```
 
@@ -122,7 +122,7 @@ The following way of installing FeynCalc on Linux is the most useful one if you 
 ## Loading FeynCalc <a name="loading_feyncalc"/>
 * To load FeynCalc 9 or newer run
 
-    ```
+    ```Mathematica
     <<FeynCalc`
     ```
 
