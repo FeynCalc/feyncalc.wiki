@@ -34,14 +34,14 @@ follow these steps:
 
 * Download the [latest version](http://www.feynarts.de/) of FeynArts and extract the tarball into 
 
-   ```
+   ```Mathematica
    << FeynCalc`
    Print[$FeynArtsDirectory]
    ```
 
 * Start Mathematica and type
 
-    ```
+    ```Mathematica
     $LoadFeynArts = True;
     <<FeynCalc`; 
     ```
@@ -55,7 +55,9 @@ follow these steps:
 If you patched FeynArts for FeynCalc but also want to use the unpatched version (e.g. for FormCalc),
 you can do so without any problems. When you issue
 
+```Mathematica
     << FeynArts`
+```
 
 Mathematica will load the original FeynArts version from your ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` directory. The version
 patched for FeynCalc resides inside the `$FeynArtsDirectory` directory and is loaded only from FeynCalc. Furthermore, you can also use Thomas Hahn's FeynInstall script to update the original FeynArts, FormCalc and LoopTools packages without worrying that it will damage the patched FeynArts version. Just make sure that you never load patched FeynArts+FeynCalc and unpatched FeynArts+FormCalc in the same Mathematica session.
