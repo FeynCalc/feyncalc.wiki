@@ -21,6 +21,7 @@ this mean?](#eps)
 * [How can I define a complex four vector?](#compvec)
 * [The result of a loop calculation with FeynCalc 9.1 or above is different from the result that I get with an older version. Is it a bug?](#limitto4)
 * [I created a custom model for FeynArts using FeynRules. How  can I use it for calculations with FeynCalc?](#fafr)
+* [How does FeynCalc treat the 5th Dirac matrix g^5 in D-dimensions?](#g5ddim)
 
 ----
 
@@ -276,3 +277,64 @@ FAPatch[PatchModelsOnly -> True];
 
 This will patch the new model to be compatible with FeynCalc, after which you can follow the standard procedure of
 generating amplitudes with patched FeynArts and converting them to FeynCalc using `FCFAConvert`. Notice that some models you create with FeynRules might not work with FeynCalc, if they contain objects that are not present in FeynCalc (e.g. Majorana spinors)
+
+### How does FeynCalc treat the 5th Dirac matrix g^5 in D-dimensions? <a name="g5ddim"/>
+
+FeynCalc essentially offers two ways to handle the Dirac algebra involving g^5 in D-dimensions. The default is anticommuting g^5 which corresponds to the naive dimensional regularization (NDR). That is, 
+
+```
+DiracSimplify[GA[5].GAD[mu]]
+```
+
+returns 
+
+```
+-GAD[mu].GA[5]
+```
+
+As far as Dirac traces are concerned, a trace that contains an even number of g^5 (so that they can be anticommuted to the very right and eliminated via (g^5)^2 = 1) can be computed directly, e.g.
+
+```
+DiracSimplify[DiracTrace[GAD[i1,i2,i3,i4].GA[5].GAD[i5,i6].GA[5]]]
+```
+
+does not cause any problems. If the trace contains an odd number of g^5, NDR does not provide an unambiguous prescription to deal with such quantities. Therefore, FeynCalc will refuse to calculate such a trace, cf.
+
+```
+DiracSimplify[DiracTrace[GAD[i1,i2,i3,i4].GA[5]]]
+```
+
+An alternative prescription to handle g^5 available in FeynCalc is the so-called t'Hooft-Veltman scheme, also known as Breitenlohner-Maison-t'Hooft-Veltman (BMHV) scheme. This scheme is algebraically consistent in the sense that D-dimensional traces involving any number of g^5 can be evaluated unambigously. However, it is often perceived as cumbersome,
+as in this scheme we must explicitly distinguish between quantities (Dirac matrices, Lorentz vectors etc.) that live in D, 4 and D-4 dimensions. Furthermore, this scheme breaks axial Ward identitites that have to be manually restored with a special counter-term. Cf. e.g. arXiv:1809.01830, p. 101 for a brief overview. This scheme is activated by setting the global variable `$BreitMaison` to `True`. After that FeynCalc can directly calculate traces with an odd number of g^5
+
+```
+$BreitMaison=True;
+DiracSimplify[DiracTrace[GAD[i1,i2,i3,i4,i5,i6].GA[5]]]
+```
+
+As one can immediately see, the price to pay is that the algebra involving g^5 becomes more complicated
+
+```
+DiracSimplify[GA[5].GAD[mu]]
+```
+
+In this context quantities living in different dimensions are distinguished by having a bar (4-dimensions)
+a hat (D-4 dimensions) or no additional markers (D-dimensions). Cf.
+
+```
+{GAD[mu], GSD[mu], FVD[p,mu], SPD[p,q]} (*D-dim*)
+{GA[mu], GS[mu], FV[p,mu], SP[p,q]} (*4-dim*)
+{GAE[mu], GSE[mu], FVE[p,mu], SPE[p,q]} (*D-4-dim*)
+```
+
+To return to the NDR scheme, you need to set
+
+```
+$BreitMaison=False
+```
+
+Notice that FeynCalc merely evaluates the user expressions according to the scheme setting.  Since
+g^5 in D-dimensions is always a problematic topic, it is up to you to make sure that what you are
+calculating makes sense from the physics point of view. Moreover, in case of the BMHV scheme, it is
+your task to workout the additional counter terms (which is often very nontrivial) and ensure that
+the axial current conservation is restored.
