@@ -22,6 +22,7 @@ this mean?](#eps)
 * [The result of a loop calculation with FeynCalc 9.1 or above is different from the result that I get with an older version. Is it a bug?](#limitto4)
 * [I created a custom model for FeynArts using FeynRules. How  can I use it for calculations with FeynCalc?](#fafr)
 * [How does FeynCalc treat the 5th Dirac matrix g^5 in D-dimensions?](#g5ddim)
+* [Why should I avoid using OneLoop?](#oneloop)
 
 ----
 
@@ -338,3 +339,20 @@ g^5 in D-dimensions is always a problematic topic, it is up to you to make sure 
 calculating makes sense from the physics point of view. Moreover, in case of the BMHV scheme, it is
 your task to workout the additional counter terms (which is often very nontrivial) and ensure that
 the axial current conservation is restored.
+
+### Why should I avoid using OneLoop? <a name="oneloop"/>
+
+`OneLoop` is a legacy function that was originally introduced to completely handle the evaluation of
+1-loop amplitudes in FeynCalc. Over the years, we realized that this approach is not very flexible
+and that it is often better to tackle the evaluation of the amplitude by applying lower level functions
+such as `TID`, `DiracSimplify`, `SUNSimplify` etc. in the order determined by the type of the given
+amplitude. Moreover, it was observed that in some cases `OneLoop` may return inconsistent results, 
+especially when calculating diagrams that involve `g^5`. Unfortunately, the enormous complexity of the
+`OneLoop` source code makes it unlikely that it can be fixed and debugged in the near future. This is
+why recommend the FeynCalc users to avoid using `OneLoop` and use other (simpler) functions instead.
+In particular, as far as the tensor reduction of 1-loop integrals is concerned, `TID` can do everything
+(and even more) that is offered by `OneLoop`.
+
+
+
+
