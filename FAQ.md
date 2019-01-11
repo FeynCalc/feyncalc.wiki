@@ -349,7 +349,7 @@ such as `TID`, `DiracSimplify`, `SUNSimplify` etc. in the order determined by th
 amplitude. Moreover, it was observed that in some cases `OneLoop` may return inconsistent results, 
 especially when calculating diagrams that involve `g^5`. Unfortunately, the enormous complexity of the
 `OneLoop` source code makes it unlikely that it can be fixed and debugged in the near future. This is
-why recommend the FeynCalc users to avoid using `OneLoop` and use other (simpler) functions instead.
+why we recommend the FeynCalc users to avoid calling `OneLoop` altogether and use other (simpler) functions instead.
 In particular, as far as the tensor reduction of 1-loop integrals is concerned, `TID` can do everything
 (and even more) that is offered by `OneLoop`.
 
