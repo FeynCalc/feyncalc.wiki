@@ -23,6 +23,7 @@ this mean?](#eps)
 * [I created a custom model for FeynArts using FeynRules. How  can I use it for calculations with FeynCalc?](#fafr)
 * [How does FeynCalc treat the 5th Dirac matrix g^5 in D-dimensions?](#g5ddim)
 * [Why should I avoid using OneLoop?](#oneloop)
+* [Tensor reduction with TID is very slow, is there a way to accelerate it?](#tidslow)
 
 ----
 
@@ -354,5 +355,21 @@ In particular, as far as the tensor reduction of 1-loop integrals is concerned, 
 (and even more) that is offered by `OneLoop`.
 
 
+### Tensor reduction with TID is very slow, is there a way to accelerate it? <a name="tidslow"/>
+By default `TID` attempts to reduce all the occurring tensor integrals to scalar ones (tadpole, bubble, triangle
+and box). For integrals that are of a high rank and/or depend on many complicated invariants, such a reduction will
+generate a huge number of terms. This is why in such cases `TID` might require a lot of time to generate the output. However, very often the reduction to the basic scalar integrals is not really needed. If the output will be evaluated numerically (e.g. using `LoopTools`) or analytically with the aid of `FeynHelpers`, it is fully sufficient to reduce each tensor integral to the corresponding Passarino-Veltman coefficient functions. In this case the reduction occurs much faster and the output is very compact. This mode can be activated via the option `UsePaVeBasis`.
+Compare e.g. the output of 
 
+```
+TID[FVD[p, mu] FVD[p, nu] FAD[{p, m0}, {p + q1, m1}, {p + q2, m2}], p]
+```
+
+with
+
+```
+TID[FVD[p, mu] FVD[p, nu] FAD[{p, m0}, {p + q1, m1}, {p + q2, m2}], p,
+  UsePaVeBasis -> True]
+```
+to see the difference.
 
