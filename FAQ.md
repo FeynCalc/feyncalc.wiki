@@ -5,6 +5,7 @@
 * [Why would one use "slow" Mathematica for algebraic manipulations when you can take FORM?](#why_not_form)
 * [What is the relation between FeynCalc and FormCalc?](#fcfc)
 * [Is FeynCalc used in professional research?](#cit)
+* [What is the difference between stable and development versions of FeynCalc?](#devsta)
 * [Does FeynCalc support working in other spacetime dimensions than 4?](#other_dims)
 * [What do "FeynCalcExternal", "FCI", "FeynCalcExternal" and "FCE" mean?](#fci_fce)
 * [How can I get a complete list of FeynCalc objects?](#list_of_objects)
@@ -72,6 +73,31 @@ any way. Both are independent projects developed by different people.
 
 ### Is FeynCalc used in professional research? <a name="cit"/>
 Yes! See the citations list of the original FeynCalc paper on [INSPIRE](http://inspirehep.net/record/28757/citations?ln=en).
+
+### What is the difference between stable and development versions of FeynCalc? <a name="devsta"/>
+
+In short, the stable version of FeynCalc is the last officially released
+version of the package. This version receives support until the next
+official release, in the sense that we will provide patches to fix the
+discovered issues or ensure the compatibility to the newly released
+Mathematica versions. While those patches will fix bugs, they will
+not introduce any new features.
+
+The development version of FeynCalc is the test ground for new ideas,
+features and functions. There is no guarantee that everything will work
+and some previously introduced symbols may be renamed or removed
+without further notice. When the development version is considered to
+be robust enough, it gets released as the new stable version.
+
+Both versions are publicly available in the official FeynCalc repository.
+
+* The stable version is contained in the [hotfix-stable](https://github.com/FeynCalc/feyncalc/tree/hotfix-stable) branch
+* The development version resides in the [master](https://github.com/FeynCalc/feyncalc/tree/master) branch
+
+The installation instructions for both versions are available [here](https://github.com/FeynCalc/feyncalc/wiki/Installation)
+
+Notice that many of the [examples](https://github.com/FeynCalc/feyncalc/tree/master/FeynCalc/Examples) shipped with the development version will not run with the stable version since they make use 
+of new, previously unavailable routines.
 
 ### Does FeynCalc support working in other spacetime dimensions than 4? <a name="other_dims"/>
 
