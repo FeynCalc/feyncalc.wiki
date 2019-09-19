@@ -30,6 +30,19 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
     ImportString[URLFetch["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
     InstallFeynCalc[]
     ```
+  Mathematica 10 and 11 on some Linux systems may fail with `FetchURL::conopen` due to conflicts with the more recent versions of `libcurl`. In such cases you can use the following [workaround](https://mathematica.stackexchange.com/questions/10717/import-file-from-ftp-site) with `JLink` (requires Java installed on your system)
+
+    ```Mathematica
+    Needs["JLink`"]
+    InstallJava[]
+    httpGet[url_String] := 
+    JavaBlock@Module[{http, get},
+    http = JavaNew["org.apache.commons.httpclient.HttpClient"];
+    get = JavaNew["org.apache.commons.httpclient.methods.GetMethod",
+      url]; http@executeMethod[get]; get@getResponseBodyAsString[]];
+    ImportString[httpGet["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
+    InstallFeynCalc[]
+    ```
 
 ### Manual installation <a name="st_manual_installation"/>
 
@@ -77,7 +90,19 @@ Development version is the content of the master branch in the [Git repository](
     ImportString[URLFetch["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
     InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
     ```
+  Mathematica 10 and 11 on some Linux systems may fail with `FetchURL::conopen` due to conflicts with the more recent versions of `libcurl`. In such cases you can use the following [workaround](https://mathematica.stackexchange.com/questions/10717/import-file-from-ftp-site) with `JLink` (requires Java installed on your system)
 
+    ```Mathematica
+    Needs["JLink`"]
+    InstallJava[]
+    httpGet[url_String] := 
+    JavaBlock@Module[{http, get},
+    http = JavaNew["org.apache.commons.httpclient.HttpClient"];
+    get = JavaNew["org.apache.commons.httpclient.methods.GetMethod",
+      url]; http@executeMethod[get]; get@getResponseBodyAsString[]];
+    ImportString[httpGet["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
+    InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
+    ```
 
 ### Manual installation <a name="dev_manual_installation"/>
 * Manual installation is meant only for very special purposes. As an ordinary user, you should always go with the automatic installation.
