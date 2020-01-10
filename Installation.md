@@ -23,26 +23,10 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
     Import["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]
     InstallFeynCalc[]
     ```
-
-  If the above code fails with `URLFetch::invhttp: SSL connect error` (e.g. on Mathematica 9 under OS X), try
-
-    ```Mathematica
-    ImportString[URLFetch["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
-    InstallFeynCalc[]
-    ```
-  Mathematica 10 and 11 on some Linux systems may fail with `FetchURL::conopen` due to conflicts with the more recent versions of `libcurl`. In such cases you can use the following [workaround](https://mathematica.stackexchange.com/questions/10717/import-file-from-ftp-site) with `JLink` (requires Java installed on your system)
-
-    ```Mathematica
-    Needs["JLink`"]
-    InstallJava[]
-    httpGet[url_String] := 
-    JavaBlock@Module[{http, get},
-    http = JavaNew["org.apache.commons.httpclient.HttpClient"];
-    get = JavaNew["org.apache.commons.httpclient.methods.GetMethod",
-      url]; http@executeMethod[get]; get@getResponseBodyAsString[]];
-    ImportString[httpGet["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
-    InstallFeynCalc[]
-    ```
+* On Linux (possibly also macOS) the above code might fail when run with Mathematica 8, 9, 10 or 11. The error messages will look like `URLSave::invhttp: SSL connect error` or `URLSave::invhttp`. This is most likely caused by
+  some library incompatibilities. A workaround for versions 10 and 11 is available [here](https://mathematica.stackexchange.com/questions/212453/urlsave-in-mathematica-10-and-11-on-linux). For versions 9 and 8
+  see [here](https://mathematica.stackexchange.com/questions/212455/ssl-errors-when-using-urlfetch-or-urlsave-in-versions-8-or-9). If nothing helps, you can still download the necessary files by yourself and run the automatic installer
+[offline](#st_manual_installation).
 
 ### Manual installation <a name="st_manual_installation"/>
 
