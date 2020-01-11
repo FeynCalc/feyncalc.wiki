@@ -1,9 +1,11 @@
 ## Table of Contents
 * [Stable Version](#stable_version)
   * [Automatic installation](#st_automatic_installation)
+  * [Offline automatic installation](#st_offline_installation)
   * [Manual installation](#st_manual_installation)
 * [Development Version](#development_version)
   * [Automatic installation](#dev_automatic_installation)
+  * [Offline automatic installation](#dev_offline_installation)
   * [Manual installation](#dev_manual_installation)
   * [Manual installation with Git on Linux](#dev_manual_installation_with_git_on_linux)
 * [Loading FeynCalc Version](#loading_feyncalc)
@@ -23,14 +25,16 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
     Import["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]
     InstallFeynCalc[]
     ```
-* On Linux (possibly also macOS) the above code might fail when run with Mathematica 8, 9, 10 or 11. The error messages will look like `URLSave::invhttp: SSL connect error` or `URLSave::invhttp`. This is most likely caused by
+* On Linux (possibly also Windows 10 and macOS) the above code might fail when run with Mathematica 8, 9, 10 or 11. The error messages will look like `URLSave::invhttp: SSL connect error` or `URLSave::invhttp`. This is most likely caused by
   some library incompatibilities. A workaround for versions 10 and 11 is available [here](https://mathematica.stackexchange.com/questions/212453/urlsave-in-mathematica-10-and-11-on-linux). For versions 9 and 8
   see [here](https://mathematica.stackexchange.com/questions/212455/ssl-errors-when-using-urlfetch-or-urlsave-in-versions-8-or-9). If nothing helps, you can still download the necessary files by yourself and run the automatic installer
-[offline](#st_manual_installation).
+[offline](#st_offline_installation).
 
-### Manual installation <a name="st_manual_installation"/>
+### Offline automatic installation <a name="st_offline_installation"/>
 
-* Sometimes firewalls or other network issues prevent automatic installer from running properly. In this case it is still possible to install FeynCalc offline, i.e. using files downloaded by hand and without internet access.
+* Sometimes firewalls or other network issues prevent automatic installer from running properly. 
+* Sometime Mathematica 8 and 9 may not be able to process SSL-encrypted URL
+* In this case it is still possible to install FeynCalc offline, i.e. using files downloaded by hand and without internet access.
 * To do so, you need to download the following 3 files:
 
   * https://github.com/FeynCalc/feyncalc/archive/hotfix-stable.zip
@@ -50,6 +54,25 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
 
 * This should install FeynCalc and patched FeynArts on your system even when no internet connection is available.
 
+### Manual installation <a name="st_manual_installation"/>
+* Manual installation is possible but less convenient as compared to using the automatic installer.
+1. Download [this](https://github.com/FeynCalc/feyncalc/archive/hotfix-stable.zip) zip file.
+
+2. Copy the *FeynCalc* directory from *feyncalc-hotfix-stable* in the zip file to the *Applications* directory inside ```$UserBaseDirectory```  (evaluate ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` in Mathematica).
+3. Inside *FeynCalc* directory, rename the *DocOutput* directory to *Documentation*
+4. To use the documentation with Mathematica 8 and 9, you need to disable the warning that appears when you open notebooks that were created with a newer version of Mathematica. This can be done with
+
+  ```Mathematica
+  SetOptions[$FrontEnd, MessageOptions -> {"InsufficientVersionWarning" -> False}]
+  ```
+5. If you want to allow `FeynCalc` to activate `TraditionalForm` typesetting when it is loaded, create "FCConfig.m" inside  *FeynCalc* directory and add there the following line
+
+  ```Mathematica
+  $FCTraditionalFormOutput=True;
+  ```
+
+  this change will affect only the current `FeynCalc` session and will not modify the default behavior of Mathematica.
+
 ## Development version <a name="development_version"/>
 
 Development version is the content of the master branch in the [Git repository](https://github.com/FeynCalc/feyncalc) of FeynCalc. It contains all the fixes and new features that were implemented since the last stable release. In the development process we use a growing number of [unit tests](https://github.com/FeynCalc/feyncalc/tree/master/Tests) to ensure that the changes in the code do not break existing behavior or introduce new bugs. **However, despite thorough testing the development version may still contain bugs and incomplete or untested features.**
@@ -66,40 +89,33 @@ Development version is the content of the master branch in the [Git repository](
     InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
     ```
 
-  The FeynCalc version behind this link is the latest development snapshot from the official repository. 
+  See [here](#st_automatic_installation) for a list of possible problems with the automatic installer.
 
-  If the above code fails with `URLFetch::invhttp: SSL connect error` (e.g. on Mathematica 9 under OS X), try
+### Offline automatic installation <a name="dev_offline_installation"/>
 
-    ```Mathematica 
-    ImportString[URLFetch["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
-    InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
-    ```
-  Mathematica 10 and 11 on some Linux systems may fail with `FetchURL::conopen` due to conflicts with the more recent versions of `libcurl`. In such cases you can use the following [workaround](https://mathematica.stackexchange.com/questions/10717/import-file-from-ftp-site) with `JLink` (requires Java installed on your system)
+* Download the following 3 files:
+
+  * https://github.com/FeynCalc/feyncalc/archive/master.zip
+  * https://github.com/FeynCalc/feynarts-mirror/archive/master.zip
+  * https://github.com/FeynCalc/feyncalc/raw/master/install.m
+
+* Put these files to the same folder. In the following I assume that it is `"/home/vs/Downloads"` which will be of course different on your system. Then open Mathematica and run
 
     ```Mathematica
-    Needs["JLink`"]
-    InstallJava[]
-    httpGet[url_String] := 
-    JavaBlock@Module[{http, get},
-    http = JavaNew["org.apache.commons.httpclient.HttpClient"];
-    get = JavaNew["org.apache.commons.httpclient.methods.GetMethod",
-      url]; http@executeMethod[get]; get@getResponseBodyAsString[]];
-    ImportString[httpGet["https://raw.githubusercontent.com/FeynCalc/feyncalc/master/install.m"]]
+    (*Change myPath accordingly! *)
+    myPath = "/home/vs/Downloads";
+    $PathToFCArc = FileNameJoin[{myPath,"feyncalc-master.zip"}];
+    $PathToFAArc = FileNameJoin[{myPath,"feynarts-mirror-master.zip"}];
+    Get[FileNameJoin[{myPath,"install.m"}]]
     InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
     ```
 
 ### Manual installation <a name="dev_manual_installation"/>
-* Manual installation is meant only for very special purposes. As an ordinary user, you should always go with the automatic installation.
-* Download [this](https://github.com/FeynCalc/feyncalc/archive/master.zip) zip file.
+1 Download [this](https://github.com/FeynCalc/feyncalc/archive/master.zip) zip file.
 
-* Copy the *FeynCalc* directory from *feyncalc-master* in the zip file to the *Applications* directory inside ```$UserBaseDirectory```  (evaluate ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` in Mathematica).
-* Inside *FeynCalc* directory, rename the *DocOutput* directory to *Documentation*
-* To use the documentation with Mathematica 8 and 9, you need to disable the warning that appears when you open notebooks that were created with a newer version of Mathematica. This can be done with
+2 Copy the *FeynCalc* directory from *feyncalc-master* in the zip file to the *Applications* directory inside ```$UserBaseDirectory```  (evaluate ```FileNameJoin[{$UserBaseDirectory, "Applications"}]``` in Mathematica).
 
-  ```Mathematica
-  SetOptions[$FrontEnd, MessageOptions -> {"InsufficientVersionWarning" -> False}]
-  ```
-
+3 Follow steps 3-5 from [here](#st_manual_installation)
 
 ### Manual installation with Git on Linux <a name="dev_manual_installation_with_git_on_linux"/>
 
