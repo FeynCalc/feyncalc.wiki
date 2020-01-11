@@ -8,7 +8,7 @@
   * [Offline automatic installation](#dev_offline_installation)
   * [Manual installation](#dev_manual_installation)
   * [Manual installation with Git on Linux](#dev_manual_installation_with_git_on_linux)
-* [Loading FeynCalc Version](#loading_feyncalc)
+* [Loading FeynCalc](#loading_feyncalc)
 * [Old versions](#old_versions)
 
 ***
