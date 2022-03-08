@@ -45,10 +45,10 @@ Stable version is the latest official release of FeynCalc. We don't have fixed d
 
     ```Mathematica
     (*Change myPath accordingly! *)
-    myPath = "/home/vs/Downloads";
+    myPath = "/home/vs/Downloads";    
+    Get[FileNameJoin[{myPath,"install.m"}]]
     $PathToFCArc = FileNameJoin[{myPath,"feyncalc-hotfix-stable.zip"}];
     $PathToFAArc = FileNameJoin[{myPath,"feynarts-mirror-master.zip"}];
-    Get[FileNameJoin[{myPath,"install.m"}]]
     InstallFeynCalc[]
     ```
 
@@ -104,9 +104,9 @@ Development version is the content of the master branch in the [Git repository](
     ```Mathematica
     (*Change myPath accordingly! *)
     myPath = "/home/vs/Downloads";
+    Get[FileNameJoin[{myPath,"install.m"}]]
     $PathToFCArc = FileNameJoin[{myPath,"feyncalc-master.zip"}];
     $PathToFAArc = FileNameJoin[{myPath,"feynarts-mirror-master.zip"}];
-    Get[FileNameJoin[{myPath,"install.m"}]]
     InstallFeynCalc[InstallFeynCalcDevelopmentVersion -> True]
     ```
 
